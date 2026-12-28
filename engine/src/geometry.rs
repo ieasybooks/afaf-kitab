@@ -221,6 +221,47 @@ pub fn make_star_glyph(m: BarMetrics) -> SimpleGlyph {
     build_polygon_simple_glyph(&pts)
 }
 
+/// Build a zero-area, non-empty self-canceling 2x2 glyph for trailing COLR 0xFFFF reset layers.
+///
+/// Workaround for Apple WebKit Bug #304249 / #281739 (affecting Safari 18.0-18.3, Safari
+/// 26.2-26.3.1, and wide-gamut display-p3/oklch text colors even in Safari 27.0.1), where
+/// replaying a cached GlyphDisplayList ending on a COLR palette color leaks that fill color into
+/// subsequent lines/elements. Placing two identical opposite-winding contours (CW + CCW) centered
+/// at `(cx, cy)` inside the solid bar/star interior gives a non-empty glyf/bbox/CGPath so CoreText
+/// emits SetState(foreground) without painting any pixel in antialiased NonZero (+1 - 1 = 0) or
+/// EvenOdd (2 mod 2 = 0) rasterizers (legacy 1-bit monochrome dropout modes may still ink it).
+pub fn make_colr_reset_glyph(cx: i16, cy: i16) -> SimpleGlyph {
+    use read_fonts::tables::glyf::CurvePoint;
+
+    let x0 = cx.saturating_sub(1);
+    let y0 = cy.saturating_sub(1);
+    let x1 = cx.saturating_add(1);
+    let y1 = cy.saturating_add(1);
+
+    let cw = Contour::from(vec![
+        CurvePoint::on_curve(x0, y0),
+        CurvePoint::on_curve(x0, y1),
+        CurvePoint::on_curve(x1, y1),
+        CurvePoint::on_curve(x1, y0),
+    ]);
+    let ccw = Contour::from(vec![
+        CurvePoint::on_curve(x0, y0),
+        CurvePoint::on_curve(x1, y0),
+        CurvePoint::on_curve(x1, y1),
+        CurvePoint::on_curve(x0, y1),
+    ]);
+    SimpleGlyph {
+        bbox: Bbox {
+            x_min: x0,
+            y_min: y0,
+            x_max: x1,
+            y_max: y1,
+        },
+        contours: vec![cw, ccw],
+        instructions: Vec::new(),
+    }
+}
+
 /// Append empty and SimpleGlyph entries to an existing `glyf` + `loca` pair WITHOUT touching
 /// or re-encoding a single byte of any original glyph (100% hinting & composite lossless!).
 /// Always emits Long (32-bit) `loca` format so large fonts never overflow 16-bit offsets.

@@ -29,6 +29,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
 AFAF_TTF = ROOT / "dist/AfafKitab.ttf"
+AFAF_WOFF2 = ROOT / "dist/AfafKitab.woff2"
 KITAB_SRC = ROOT / "base/Kitab-Regular.woff2"
 SOCIAL_TEST_PATH = ROOT / "data/splits/test.jsonl"
 QURAN_PATH = ROOT.parent / "tashkeel-kitab/data/quran_imlaei_6236.tsv"
@@ -37,7 +38,7 @@ POETRY_TEST_PATH = ROOT.parent / "poetry-kitab/data/test_poems.json"
 
 INTERNAL_PREFIXES = (
     "af_q_", "af_l_", "af_wend", "af_sep", "af_tat", "af_hide_mk",
-    "af_res_", "af_rc_", "af_bf_", "af_bm_", "af_bl_", "af_bs_", "af_kf_",
+    "af_res_", "af_rc_", "af_bf_", "af_bm_", "af_bl_", "af_bs_", "af_kf_", "af_colr_",
 )
 
 
@@ -300,19 +301,43 @@ def run_unit_suite(afaf_hb: hb.Font, kitab_hb: hb.Font) -> tuple[int, int, list[
         af_c = [(g, p) for g, p in zip(g_af, p_af) if g != "af_blank"]
         check(f"Parity/{idx}", af_c == list(zip(g_kb, p_kb)))
 
-    # Verify OpenType GSUB spec compliance: zero MultipleSubst glyphCount == 0 deletions
-    afaf_tt = TTFont(str(AFAF_TTF))
-    empty_ms = sum(
-        1
-        for lk in afaf_tt["GSUB"].table.LookupList.Lookup
-        for st in lk.SubTable
-        for inner in [st.ExtSubTable if lk.LookupType == 7 else st]
-        if (st.ExtensionLookupType if lk.LookupType == 7 else lk.LookupType) == 2
-        for v in inner.mapping.values()
-        if len(v) == 0
-    )
-    afaf_tt.close()
-    check("OpenType/no_empty_MultipleSubst", empty_ms == 0, f"empty_MultipleSubst={empty_ms}")
+    # Verify OpenType GSUB & COLR spec compliance (zero empty MultipleSubst + trailing 0xFFFF COLR reset layer)
+    for fmt_label, fmt_path in (("ttf", AFAF_TTF), ("woff2", AFAF_WOFF2)):
+        afaf_tt = TTFont(str(fmt_path))
+        empty_ms = sum(
+            1
+            for lk in afaf_tt["GSUB"].table.LookupList.Lookup
+            for st in lk.SubTable
+            for inner in [st.ExtSubTable if lk.LookupType == 7 else st]
+            if (st.ExtensionLookupType if lk.LookupType == 7 else lk.LookupType) == 2
+            for v in inner.mapping.values()
+            if len(v) == 0
+        )
+        check(f"OpenType/{fmt_label}_no_empty_MultipleSubst", empty_ms == 0, f"empty_MultipleSubst={empty_ms}")
+
+        colr_layers = afaf_tt["COLR"].ColorLayers
+        glyf_t = afaf_tt["glyf"]
+        hmtx_t = afaf_tt["hmtx"]
+        colr_ok = len(colr_layers) == 37
+        for g, ls in colr_layers.items():
+            if len(ls) != 2 or ls[0].name != g or ls[0].colorID != (1 if g == "af_star" else 0) or ls[1].colorID != 0xFFFF:
+                colr_ok = False
+                break
+            rg_name = ls[1].name
+            rg = glyf_t[rg_name]
+            bg = glyf_t[g]
+            rg.recalcBounds(glyf_t)
+            bg.recalcBounds(glyf_t)
+            if (
+                not rg_name.startswith("af_colr_reset_")
+                or rg.numberOfContours != 2
+                or hmtx_t[rg_name][0] != hmtx_t[g][0]
+                or not (bg.xMin <= rg.xMin < rg.xMax <= bg.xMax and bg.yMin <= rg.yMin < rg.yMax <= bg.yMax)
+            ):
+                colr_ok = False
+                break
+        afaf_tt.close()
+        check(f"OpenType/{fmt_label}_colr_reset_layer", colr_ok, f"n_colr={len(colr_layers)}")
 
     return passed, failed, failures
 

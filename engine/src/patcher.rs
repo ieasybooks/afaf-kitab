@@ -46,8 +46,8 @@ use write_fonts::{
 
 use crate::bundle::AfafBundle;
 use crate::geometry::{
-    append_glyf_loca_lossless, compute_bar_metrics, make_bar_glyph, make_star_glyph,
-    pad_gvar_lossless, CapMode,
+    append_glyf_loca_lossless, compute_bar_metrics, make_bar_glyph, make_colr_reset_glyph,
+    make_star_glyph, pad_gvar_lossless, CapMode,
 };
 
 const DIACRITIC_CPS: &[u32] = &[
@@ -1163,13 +1163,15 @@ fn pad_hvar(font: &FontRef<'_>, old_num_glyphs: usize) -> Result<Option<Hvar>, S
     Ok(Some(hvar))
 }
 
-/// Losslessly pad `vmtx` (if present) by appending `added_glyphs` 2-byte `topSideBearing = 0`
-/// entries so `vmtx` length matches `maxp.numGlyphs` and passes strict Chrome OTS!
-fn pad_vmtx_lossless(font: &FontRef<'_>, added_glyphs: usize) -> Option<Vec<u8>> {
+/// Losslessly pad `vmtx` (if present) by appending per-glyph 2-byte `topSideBearing` entries
+/// so `vmtx` length matches `maxp.numGlyphs` and COLR v0 layers match their base vertical origins.
+fn pad_vmtx_lossless(font: &FontRef<'_>, new_tsbs: &[i16]) -> Option<Vec<u8>> {
     let raw = font.table_data(Tag::new(b"vmtx"))?.as_bytes();
-    let mut out = Vec::with_capacity(raw.len() + added_glyphs * 2);
+    let mut out = Vec::with_capacity(raw.len() + new_tsbs.len() * 2);
     out.extend_from_slice(raw);
-    out.resize(raw.len() + added_glyphs * 2, 0u8);
+    for &tsb in new_tsbs {
+        out.extend_from_slice(&tsb.to_be_bytes());
+    }
     Some(out)
 }
 
@@ -1503,6 +1505,7 @@ pub fn patch_ttf_with_bundle(
     let mut next_gid = old_num_glyphs;
     let mut new_glyf_entries: Vec<Option<SimpleGlyph>> = Vec::new();
     let mut new_hmtx_entries: Vec<LongMetric> = Vec::new();
+    let mut new_vmtx_tsbs: Vec<i16> = Vec::new();
     let mut new_glyph_names: Vec<String> = Vec::new();
     let mut gdef_class_map = orig_gdef_classes;
 
@@ -1514,6 +1517,7 @@ pub fn patch_ttf_with_bundle(
         next_gid += 1;
         new_glyf_entries.push(None);
         new_hmtx_entries.push(LongMetric::new(0, 0));
+        new_vmtx_tsbs.push(0);
         new_glyph_names.push(name);
         gdef_class_map.insert(g, 3);
         Ok(g)
@@ -1626,20 +1630,22 @@ pub fn patch_ttf_with_bundle(
     drop(alloc_mark);
 
     let bar_gid_start = next_gid as u16;
-    // Visible redaction bars (4 caps x len(bar_widths)) + 6-point star
-    let mut alloc_visible = |name: String, sg: SimpleGlyph, adv: u16| -> Result<GlyphId16, String> {
-        if next_gid >= u16::MAX as usize {
-            return Err("Font has too many glyphs (> 65,535 after Afaf injection)".into());
-        }
-        let g = GlyphId16::new(next_gid as u16);
-        let lsb = sg.bbox.x_min;
-        next_gid += 1;
-        new_glyf_entries.push(Some(sg));
-        new_hmtx_entries.push(LongMetric::new(adv, lsb));
-        new_glyph_names.push(name);
-        gdef_class_map.insert(g, 1);
-        Ok(g)
-    };
+    // Visible redaction bars (4 caps x len(bar_widths)) + 6-point star + matching-metric COLR reset layers
+    let mut alloc_visible =
+        |name: String, sg: SimpleGlyph, adv: u16, tsb: i16| -> Result<GlyphId16, String> {
+            if next_gid >= u16::MAX as usize {
+                return Err("Font has too many glyphs (> 65,535 after Afaf injection)".into());
+            }
+            let g = GlyphId16::new(next_gid as u16);
+            let lsb = sg.bbox.x_min;
+            next_gid += 1;
+            new_glyf_entries.push(Some(sg));
+            new_hmtx_entries.push(LongMetric::new(adv, lsb));
+            new_vmtx_tsbs.push(tsb);
+            new_glyph_names.push(name);
+            gdef_class_map.insert(g, 1);
+            Ok(g)
+        };
 
     let caps = [
         ("start", CapMode::Start),
@@ -1648,20 +1654,48 @@ pub fn patch_ttf_with_bundle(
         ("single", CapMode::Single),
     ];
     let mut bar_gids: HashMap<(CapMode, usize), GlyphId16> = HashMap::new();
-    let mut colr_bar_gids: Vec<GlyphId16> = Vec::new();
+    let mut colr_bar_entries: Vec<(GlyphId16, usize)> = Vec::new();
+    let mut bar_y_max_by_bucket: Vec<i16> = vec![bar_metrics.y1; bar_widths.len()];
     for (cap_name, cap_mode) in caps {
         for (bi, &w) in bar_widths.iter().enumerate() {
             let sg = make_bar_glyph(w, cap_mode, bar_metrics);
-            let g = alloc_visible(format!("af_bar_{cap_name}_{w}"), sg, w)?;
+            bar_y_max_by_bucket[bi] = sg.bbox.y_max;
+            let g = alloc_visible(format!("af_bar_{cap_name}_{w}"), sg, w, 0)?;
             bar_gids.insert((cap_mode, bi), g);
-            colr_bar_gids.push(g);
+            colr_bar_entries.push((g, bi));
         }
     }
-    let star_gid = alloc_visible(
-        "af_star".into(),
-        make_star_glyph(bar_metrics),
-        bar_metrics.star_adv,
-    )?;
+    let star_sg = make_star_glyph(bar_metrics);
+    let star_y_max = star_sg.bbox.y_max;
+    let star_gid = alloc_visible("af_star".into(), star_sg, bar_metrics.star_adv, 0)?;
+
+    // OpenType COLR v0 requires every layer glyph to share its base glyph's exact horizontal
+    // advance (hmtx) and vertical origin/advance (vmtx). Allocate one centered 0xFFFF reset glyph
+    // per bar width bucket plus one for the star, matching both hmtx.advance and yMax + vmtx.tsb.
+    let has_existing_colr = font.table_data(Tag::new(b"COLR")).is_some()
+        || font.table_data(Tag::new(b"CPAL")).is_some();
+    let colr_reset_gids: Option<(Vec<GlyphId16>, GlyphId16)> = if !has_existing_colr {
+        let bar_cy = ((bar_metrics.y0 as i32 + bar_metrics.y1 as i32) / 2) as i16;
+        let mut bar_resets = Vec::with_capacity(bar_widths.len());
+        for (bi, &w) in bar_widths.iter().enumerate() {
+            let rsg = make_colr_reset_glyph((w / 2) as i16, bar_cy);
+            let tsb = (bar_y_max_by_bucket[bi] as i32 - rsg.bbox.y_max as i32)
+                .clamp(i16::MIN as i32, i16::MAX as i32) as i16;
+            bar_resets.push(alloc_visible(format!("af_colr_reset_bar_{w}"), rsg, w, tsb)?);
+        }
+        let star_rsg = make_colr_reset_glyph((bar_metrics.star_adv / 2) as i16, bar_metrics.star_cy);
+        let star_tsb = (star_y_max as i32 - star_rsg.bbox.y_max as i32)
+            .clamp(i16::MIN as i32, i16::MAX as i32) as i16;
+        let star_reset = alloc_visible(
+            "af_colr_reset_star".into(),
+            star_rsg,
+            bar_metrics.star_adv,
+            star_tsb,
+        )?;
+        Some((bar_resets, star_reset))
+    } else {
+        None
+    };
 
     let added_glyphs = new_glyf_entries.len();
     let total_glyphs = old_num_glyphs + added_glyphs;
@@ -3238,13 +3272,11 @@ pub fn patch_ttf_with_bundle(
     let is_variable = font.table_data(Tag::new(b"fvar")).is_some();
     let gvar_bytes_opt = pad_gvar_lossless(&font, added_glyphs)?;
     let hvar_opt = pad_hvar(&font, old_num_glyphs)?;
-    let vmtx_bytes_opt = pad_vmtx_lossless(&font, added_glyphs);
+    let vmtx_bytes_opt = pad_vmtx_lossless(&font, &new_vmtx_tsbs);
     let vvar_opt = pad_vvar(&font, old_num_glyphs)?;
 
     // COLR v0 + CPAL (4 curated palettes — added when host has no existing COLR/CPAL)
-    let has_existing_colr = font.table_data(Tag::new(b"COLR")).is_some()
-        || font.table_data(Tag::new(b"CPAL")).is_some();
-    let (colr_opt, cpal_opt) = if !has_existing_colr {
+    let (colr_opt, cpal_opt) = if let Some((bar_resets, star_reset)) = colr_reset_gids {
         // 4 palettes x 2 entries [bar_fill, star_fill] in BGRA ColorRecord::new(b, g, r, a)
         let color_records = vec![
             // 0: Warm Ink (#24221F)
@@ -3262,19 +3294,23 @@ pub fn patch_ttf_with_bundle(
         ];
         let cpal = Cpal::new(2, 4, color_records.len() as u16, Some(color_records), vec![0, 2, 4, 6]);
 
-        let mut base_records: Vec<BaseGlyph> = Vec::with_capacity(colr_bar_gids.len() + 1);
-        let mut layer_records: Vec<Layer> = Vec::with_capacity(colr_bar_gids.len() + 1);
+        let mut base_records: Vec<BaseGlyph> = Vec::with_capacity(colr_bar_entries.len() + 1);
+        let mut layer_records: Vec<Layer> = Vec::with_capacity((colr_bar_entries.len() + 1) * 2);
 
-        let mut all_colored: Vec<(GlyphId16, u16)> = colr_bar_gids
+        let mut all_colored: Vec<(GlyphId16, u16, GlyphId16)> = colr_bar_entries
             .iter()
-            .map(|&g| (g, 0u16))
+            .map(|&(g, bi)| (g, 0u16, bar_resets[bi]))
             .collect();
-        all_colored.push((star_gid, 1u16));
-        all_colored.sort_by_key(|(g, _)| *g);
+        all_colored.push((star_gid, 1u16, star_reset));
+        all_colored.sort_by_key(|(g, _, _)| *g);
 
-        for (i, (g, pal_idx)) in all_colored.into_iter().enumerate() {
-            base_records.push(BaseGlyph::new(g, i as u16, 1));
+        // Append metric-matched trailing 0xFFFF foreground-color reset layer to every COLR glyph to
+        // prevent WebKit GlyphDisplayList fill-color leakage (Safari 18, 26.2-26.3.1, and P3/oklch
+        // text colors in Safari 27.0.1; WebKit Bug #304249).
+        for (i, (g, pal_idx, reset_gid)) in all_colored.into_iter().enumerate() {
+            base_records.push(BaseGlyph::new(g, (i * 2) as u16, 2));
             layer_records.push(Layer::new(g, pal_idx));
+            layer_records.push(Layer::new(reset_gid, 0xFFFF));
         }
         let n_bases = base_records.len() as u16;
         let n_layers = layer_records.len() as u16;

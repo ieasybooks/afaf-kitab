@@ -1,6 +1,6 @@
 {
   "version": "2.200",
-  "unit_passed": 138,
+  "unit_passed": 141,
   "unit_failed": 0,
   "social_heldout": {
     "default": {
@@ -103,9 +103,9 @@
         "precision_pct": 97.31,
         "clean_specificity_pct": 99.69,
         "clean_fpr_pct": 0.31,
-        "elapsed_s": 7.65,
-        "ms_per_post": 0.699,
-        "words_per_sec": 22558
+        "elapsed_s": 7.83,
+        "ms_per_post": 0.716,
+        "words_per_sec": 22031
       }
     },
     "ss01_strict": {
@@ -208,9 +208,9 @@
         "precision_pct": 93.04,
         "clean_specificity_pct": 98.29,
         "clean_fpr_pct": 1.71,
-        "elapsed_s": 7.67,
-        "ms_per_post": 0.701,
-        "words_per_sec": 22494
+        "elapsed_s": 7.89,
+        "ms_per_post": 0.721,
+        "words_per_sec": 21875
       }
     }
   },
@@ -223,9 +223,9 @@
       "hit_line_pct": 0.0,
       "leaks": 0,
       "parity_diffs": 0,
-      "elapsed_s": 8.92,
-      "ms_per_line": 1.431,
-      "words_per_sec": 8721,
+      "elapsed_s": 8.97,
+      "ms_per_line": 1.438,
+      "words_per_sec": 8673,
       "sample_hits": [],
       "sample_parity_diffs": []
     },
@@ -237,9 +237,9 @@
       "hit_line_pct": 0.0,
       "leaks": 0,
       "parity_diffs": 0,
-      "elapsed_s": 8.96,
-      "ms_per_line": 1.437,
-      "words_per_sec": 8680,
+      "elapsed_s": 9.13,
+      "ms_per_line": 1.463,
+      "words_per_sec": 8525,
       "sample_hits": [],
       "sample_parity_diffs": []
     },
@@ -252,8 +252,8 @@
       "leaks": 0,
       "parity_diffs": 0,
       "elapsed_s": 6.67,
-      "ms_per_line": 1.001,
-      "words_per_sec": 9603,
+      "ms_per_line": 1.002,
+      "words_per_sec": 9598,
       "sample_hits": [
         "فَقَد أَورَثَت في القَلبِ سُقماً يَعودُهُ   عِياداً كَسُمِّ الحَيَّةِ المُتَرَدِّدِ"
       ],
@@ -267,9 +267,9 @@
       "hit_line_pct": 0.038,
       "leaks": 0,
       "parity_diffs": 0,
-      "elapsed_s": 30.51,
-      "ms_per_line": 3.867,
-      "words_per_sec": 8464,
+      "elapsed_s": 30.74,
+      "ms_per_line": 3.896,
+      "words_per_sec": 8402,
       "sample_hits": [
         "أَرْغَانْ: وَلَٰكِنَّكِ يَا كَلْبَةُ، لَا تَدَعِينَنِي أُخَاصِمُكِ بِمُقَاطَعَاتِكِ الْمُتَوَاصِلَةِ",
         "أَرْغَانْ: أَجَلْ؛ وَلَٰكِنْ أَيُّ شَأْنٍ لَكَ أَنْتَ يَا وَقِحَةُ؟!",

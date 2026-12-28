@@ -179,6 +179,34 @@ def make_star_glyph(adv: int = STAR_ADV, cy: int = 440, r_outer: int = 272, r_in
     return pen.glyph()
 
 
+def make_colr_reset_glyph(cx: int, cy: int) -> Glyph:
+    """Build a zero-area, non-empty self-canceling 2x2 glyph for trailing COLR 0xFFFF reset layers.
+
+    Workaround for Apple WebKit Bug #304249 / #281739 (affecting Safari 18.0-18.3, Safari
+    26.2-26.3.1, and wide-gamut display-p3/oklch text colors even in Safari 27.0.1), where
+    replaying a cached GlyphDisplayList ending on a COLR palette color leaks that fill color into
+    subsequent lines/elements. Placing two identical opposite-winding contours (CW + CCW) centered
+    at (cx, cy) inside the solid bar/star core gives a non-empty glyf/bbox/CGPath so CoreText emits
+    SetState(foreground) without painting any pixel in antialiased NonZero (+1 - 1 = 0) or EvenOdd
+    (2 mod 2 = 0) rasterizers (note: legacy 1-bit monochrome dropout modes may still ink it).
+    """
+    x0, y0, x1, y1 = cx - 1, cy - 1, cx + 1, cy + 1
+    pen = TTGlyphPen(None)
+    # Contour 0 (clockwise, winding +1)
+    pen.moveTo((x0, y0))
+    pen.lineTo((x0, y1))
+    pen.lineTo((x1, y1))
+    pen.lineTo((x1, y0))
+    pen.closePath()
+    # Contour 1 (counter-clockwise, winding -1)
+    pen.moveTo((x0, y0))
+    pen.lineTo((x1, y0))
+    pen.lineTo((x1, y1))
+    pen.lineTo((x0, y1))
+    pen.closePath()
+    return pen.glyph()
+
+
 def update_name_table(font: TTFont, family: str, full_name: str, ps_name: str, version_str: str):
     name_tbl = font["name"]
     replacements = {
@@ -403,7 +431,8 @@ def compile_afaf_font():
         add_glyph(gn, Glyph(), 0, 0, 3)
 
     # --- Add Visible Visual Redaction Glyphs (GDEF Class 1 + COLR v0 + monochrome glyf fallback!) ---
-    # Width-bucketed seamless bars (start / mid / end / single) + centered star
+    # Width-bucketed seamless bars (start / mid / end / single) + centered star + matching-advance
+    # trailing 0xFFFF COLR reset layers (OpenType COLR v0 requires layer advance == base advance).
     BAR_GLYPHS: dict[tuple[str, int], str] = {}
     colr_map: dict[str, list[tuple[str, int]]] = {}
 
@@ -413,11 +442,17 @@ def compile_afaf_font():
             g_obj = make_bar_glyph(w, cap)
             add_glyph(gn, g_obj, adv=w, gdef_class=1)
             BAR_GLYPHS[(cap, w)] = gn
-            colr_map[gn] = [(gn, 0)]  # Palette index 0 = bar fill
+            colr_map[gn] = [(gn, 0), (f"af_colr_reset_bar_{w}", 0xFFFF)]
 
     STAR_G = "af_star"
     add_glyph(STAR_G, make_star_glyph(STAR_ADV), adv=STAR_ADV, gdef_class=1)
-    colr_map[STAR_G] = [(STAR_G, 1)]  # Palette index 1 = star fill
+    colr_map[STAR_G] = [(STAR_G, 1), ("af_colr_reset_star", 0xFFFF)]
+
+    # Allocate per-width COLR 0xFFFF reset glyphs centered inside each bar/star interior
+    bar_cy = (-140 + 1000) // 2
+    for w in BAR_WIDTHS:
+        add_glyph(f"af_colr_reset_bar_{w}", make_colr_reset_glyph(w // 2, bar_cy), adv=w, gdef_class=1)
+    add_glyph("af_colr_reset_star", make_colr_reset_glyph(STAR_ADV // 2, 440), adv=STAR_ADV, gdef_class=1)
 
     # Finalize glyph order & build glyph-name -> GID map
     font.setGlyphOrder(new_glyph_order)

@@ -27,7 +27,7 @@
 
   function ensureWorker() {
     if (worker) return worker;
-    worker = new Worker('./patcher-worker.js');
+    worker = new Worker('./patcher-worker.js?v=2.7');
     worker.addEventListener('message', (ev) => {
       const msg = ev.data || {};
       const entry = pending.get(msg.id);

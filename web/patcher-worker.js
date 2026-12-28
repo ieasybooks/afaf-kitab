@@ -11,7 +11,7 @@ async function ensureWasm() {
   if (wasmInst) return wasmInst;
   if (!wasmInitPromise) {
     wasmInitPromise = (async () => {
-      const resp = await fetch('./afaf_engine.wasm');
+      const resp = await fetch('./afaf_engine.wasm?v=2.7');
       if (!resp.ok) throw new Error(`HTTP ${resp.status} loading afaf_engine.wasm`);
       const bytes = await resp.arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes, {});

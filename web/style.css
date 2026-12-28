@@ -42,8 +42,8 @@
 }
 @font-face {
   font-family: "Afaf Kitab";
-  src: url("./AfafKitab.woff2?v=2.6") format("woff2"),
-       url("./AfafKitab.ttf?v=2.6") format("truetype");
+  src: url("./AfafKitab.woff2?v=2.7") format("woff2"),
+       url("./AfafKitab.ttf?v=2.7") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: block;

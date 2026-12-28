@@ -110,7 +110,8 @@ def test_single_font(ttf_path: Path) -> dict:
 
     # Exact GID-range sets (100% independent of post v2 vs v3 glyph names!)
     # Exclude the zero-width empty `blank_gid` from internal leak alerts (verified empty & 0-adv below!)
-    internal_gid_set = set(range(old_n, bar_start)) - {blank_gid}
+    # Also include any helper glyphs after `star_gid` (e.g. `af_colr_reset_*`) so they can never leak into GSUB output.
+    internal_gid_set = (set(range(old_n, bar_start)) - {blank_gid}) | set(range(star_gid + 1, total_n))
     bar_gids = set(range(bar_start, star_gid))
     star_gids = {star_gid}
 
@@ -148,6 +149,46 @@ def test_single_font(ttf_path: Path) -> dict:
     blank_name = gorder[blank_gid]
     if glyf_out[blank_name].numberOfContours != 0 or hmtx_out[blank_name][0] != 0:
         errs.append(f"non_empty_blank_gid({blank_gid})")
+
+    if st.get("has_colr_palettes"):
+        if "COLR" not in ft_out or total_n <= star_gid + 1:
+            errs.append("missing_colr_or_reset_glyph")
+        else:
+            colr_layers = ft_out["COLR"].ColorLayers
+            vmtx_out = ft_out["vmtx"] if "vmtx" in ft_out else None
+            reset_names = {gorder[gid] for gid in range(star_gid + 1, total_n)}
+            expected_colr = len(bar_gids) + 1
+            colr_ok = len(colr_layers) == expected_colr
+            for g, ls in colr_layers.items():
+                if (
+                    len(ls) != 2
+                    or ls[0].name != g
+                    or ls[0].colorID != (1 if g == gorder[star_gid] else 0)
+                    or ls[1].name not in reset_names
+                    or ls[1].colorID != 0xFFFF
+                ):
+                    colr_ok = False
+                    break
+                rg_name = ls[1].name
+                rg = glyf_out[rg_name]
+                bg = glyf_out[g]
+                rg.recalcBounds(glyf_out)
+                bg.recalcBounds(glyf_out)
+                if (
+                    rg.numberOfContours != 2
+                    or hmtx_out[rg_name][0] != hmtx_out[g][0]
+                    or not (bg.xMin <= rg.xMin < rg.xMax <= bg.xMax and bg.yMin <= rg.yMin < rg.yMax <= bg.yMax)
+                ):
+                    colr_ok = False
+                    break
+                if vmtx_out is not None:
+                    b_vadv, b_tsb = vmtx_out[g]
+                    r_vadv, r_tsb = vmtx_out[rg_name]
+                    if r_vadv != b_vadv or (rg.yMax + r_tsb) != (bg.yMax + b_tsb):
+                        colr_ok = False
+                        break
+            if not colr_ok:
+                errs.append("bad_colr_reset_layers")
 
     orig_sub = ft_orig["name"].getDebugName(17) or ft_orig["name"].getDebugName(2) or "Regular"
     pat_ps = ft_out["name"].getDebugName(6) or ""

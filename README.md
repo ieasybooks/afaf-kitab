@@ -4,8 +4,8 @@
 
 **Live Arabic profanity hiding inside an OpenType font file — zero JavaScript, zero server, zero text mutation — plus a universal in-browser Rust/WebAssembly patcher that adds Afaf to TrueType/WOFF/WOFF2 Arabic fonts (`172 / 172` verified in HarfBuzz & Chrome OTS).**
 
-- **Ready-to-use desktop font:** `dist/AfafKitab.ttf` (`421 KB`)
-- **Ready-to-use web font:** `dist/AfafKitab.woff2` (`139 KB` — `+39 KB` over base `Kitab-Regular`)
+- **Ready-to-use desktop font:** `dist/AfafKitab.ttf` (`422 KB`)
+- **Ready-to-use web font:** `dist/AfafKitab.woff2` (`139.5 KB` — `+40.5 KB` over base `Kitab-Regular`)
 - **Universal Rust/WASM font patcher:** `engine/` → `afaf_engine.wasm` (`~750 KB` gzipped — runs in a FIFO-queued Web Worker, decodes `.ttf`/`.woff`/`.woff2` up to `32 MB` input / `64 MB` decoded, patches static & variable Arabic fonts locally in-browser, and exports `.ttf` or pure-Rust `.woff2`)
 - **Portable symbolic bundle:** `dist/afaf_bundle.json` (`62.5 KB` — deterministic, font-agnostic IR embedded into the patcher)
 
@@ -39,9 +39,9 @@ Lexicon expansion was mined strictly on historical training splits across 6 peer
 | **All 6,236 Quran Ayat** *(regression gate)* | `77,800` words | **`0 / 6,236` (`0.0000%`)** *(Default & `ss01`)* | **`0 / 6,236`** *(Default & `ss01`)* | `0` |
 | **MSA Held-Out Test** (`7,890` segs) | `258,261` words | **`3 / 7,890`** *(3 dramatic dialogue insults)* | **`0 / 7,890`** *(`ss04`)* | `0` |
 | **Classical Poetry** (`170` poems) | `64,039` words | **`1 / 6,659` (`0.0150%`)** *(`كَسُمِّ`)* | **`0 / 6,659`** *(`ss04`)* | `0` |
-| **Obfuscation, Overlap, Dialect & Mode Suite** | `138` tests | **`138 / 138` (`100.0%`)** | Bit-for-bit verified | `0` |
+| **Obfuscation, Overlap, Dialect & Mode Suite** | `141` tests | **`141 / 141` (`100.0%`)** | Bit-for-bit verified | `0` |
 
-- **Font stats:** `139.4 KB` WOFF2 · `421.0 KB` TTF · `2,996` glyphs · `348` GSUB lookups · `1,389` Hopcroft DFA states (`4,493` sparse transitions packed into `139` `SingleSubst` bins) · `404` role-preserving cross-word overlap rules · `0.70 ms/post` (`22,558 w/s`).
+- **Font stats:** `139.5 KB` WOFF2 · `421.8 KB` TTF · `3,006` glyphs · `348` GSUB lookups · `1,389` Hopcroft DFA states (`4,493` sparse transitions packed into `139` `SingleSubst` bins) · `404` role-preserving cross-word overlap rules · `0.72 ms/post` (`22,031 w/s`).
 
 ### 3. Universal Patcher 172-Font Compatibility Matrix (`engine/` → `afaf_engine.wasm`)
 
