@@ -4,8 +4,8 @@
 
 **Live Arabic profanity hiding inside an OpenType font file — zero JavaScript, zero server, zero text mutation — plus a universal in-browser Rust/WebAssembly patcher that adds Afaf to TrueType/WOFF/WOFF2 Arabic fonts (`172 / 172` verified in HarfBuzz & Chrome OTS).**
 
-- **Ready-to-use desktop font:** `dist/AfafKitab.ttf` (`373 KB`)
-- **Ready-to-use web font:** `dist/AfafKitab.woff2` (`130 KB` — `+30 KB` over base `Kitab-Regular`)
+- **Ready-to-use desktop font:** `dist/AfafKitab.ttf` (`421 KB`)
+- **Ready-to-use web font:** `dist/AfafKitab.woff2` (`139 KB` — `+39 KB` over base `Kitab-Regular`)
 - **Universal Rust/WASM font patcher:** `engine/` → `afaf_engine.wasm` (`~750 KB` gzipped — runs in a FIFO-queued Web Worker, decodes `.ttf`/`.woff`/`.woff2` up to `32 MB` input / `64 MB` decoded, patches static & variable Arabic fonts locally in-browser, and exports `.ttf` or pure-Rust `.woff2`)
 - **Portable symbolic bundle:** `dist/afaf_bundle.json` (`62.5 KB` — deterministic, font-agnostic IR embedded into the patcher)
 
@@ -39,9 +39,9 @@ Lexicon expansion was mined strictly on historical training splits across 6 peer
 | **All 6,236 Quran Ayat** *(regression gate)* | `77,800` words | **`0 / 6,236` (`0.0000%`)** *(Default & `ss01`)* | **`0 / 6,236`** *(Default & `ss01`)* | `0` |
 | **MSA Held-Out Test** (`7,890` segs) | `258,261` words | **`3 / 7,890`** *(3 dramatic dialogue insults)* | **`0 / 7,890`** *(`ss04`)* | `0` |
 | **Classical Poetry** (`170` poems) | `64,039` words | **`1 / 6,659` (`0.0150%`)** *(`كَسُمِّ`)* | **`0 / 6,659`** *(`ss04`)* | `0` |
-| **Obfuscation, Overlap, Dialect & Mode Suite** | `137` tests | **`137 / 137` (`100.0%`)** | Bit-for-bit verified | `0` |
+| **Obfuscation, Overlap, Dialect & Mode Suite** | `138` tests | **`138 / 138` (`100.0%`)** | Bit-for-bit verified | `0` |
 
-- **Font stats:** `130.2 KB` WOFF2 · `372.9 KB` TTF · `2,996` glyphs · `346` GSUB lookups · `1,389` Hopcroft DFA states (`4,493` sparse transitions packed into `139` `SingleSubst` bins) · `404` role-preserving cross-word overlap rules · `0.68 ms/post` (`23,201 w/s`).
+- **Font stats:** `139.4 KB` WOFF2 · `421.0 KB` TTF · `2,996` glyphs · `348` GSUB lookups · `1,389` Hopcroft DFA states (`4,493` sparse transitions packed into `139` `SingleSubst` bins) · `404` role-preserving cross-word overlap rules · `0.70 ms/post` (`22,558 w/s`).
 
 ### 3. Universal Patcher 172-Font Compatibility Matrix (`engine/` → `afaf_engine.wasm`)
 
@@ -58,7 +58,7 @@ Tested end-to-end across **172 real Arabic fonts** (`64` Variable Fonts + `108` 
 > [!IMPORTANT]
 > **Known OpenType & Renderer Limitations**
 > - **Approximated bar widths:** Bars snap to 9 width buckets per font, so toggling `:hover` (`ss04`) can cause minor horizontal reflow (up to ~17% width delta on some words).
-> - **Required feature (`clig`):** Redaction and final mark cleanup live in `clig` (enabled by default in browsers/HarfBuzz); explicitly disabling `clig` disables masking and leaves verdict marks uncleaned.
+> - **Required features (`liga` / `clig`):** Redaction and final mark cleanup live in `liga` + `clig` (enabled by default in browsers, HarfBuzz, and CoreText); explicitly disabling both (`font-variant-ligatures: none`) disables masking.
 > - **Font loading (`font-display: block`):** Prefer `font-display: block` over `swap` to avoid briefly flashing unmasked fallback text before the webfont loads.
 > - **Existing color fonts & stylistic sets:** Fonts with pre-existing `COLR`/`CPAL` tables retain their original color tables (Afaf bars render monochrome in text color), and fonts that already define `ss01`–`ss04` (e.g. IBM Plex alternate zero) activate both their host alternates and Afaf's toggles when enabled.
 > - **Tested renderers:** Verified programmatically in HarfBuzz (`uharfbuzz`) and Chromium/Chrome OTS; CoreText (Safari), DirectWrite (Edge/Windows), and Firefox have not yet been exhaustively matrix-tested.
@@ -94,7 +94,7 @@ Tested end-to-end across **172 real Arabic fonts** (`64` Variable Fonts + `108` 
 ```
 
 ### OpenType Features
-- **Default (`ccmp` + `clig`):** Unambiguous pan-Arab profanity (MSA, Egyptian, Gulf, Iraqi, Levantine, Tunisian/Maghrebi), attached `يا` vocative insults (`ياكلب`, `ياحمار`), and multi-word curses hidden behind seamless width-bucketed rounded `COLR` bars (zero floating harakat, collapsed tatweels).
+- **Default (`ccmp` + `liga`/`clig`):** Unambiguous pan-Arab profanity (MSA, Egyptian, Gulf, Iraqi, Levantine, Tunisian/Maghrebi), attached `يا` vocative insults (`ياكلب`, `ياحمار`), and multi-word curses hidden behind seamless width-bucketed rounded `COLR` bars (zero floating harakat, collapsed tatweels).
 - **`ss01` (Strict / Family Mode):** Also hides Tier 2 mild & regional insults while preserving safe-context rescues.
 - **`ss02` (Stars Mode):** Replaces redacted letters with evenly spaced 6-point typographic stars.
 - **`ss03` (First-Letter Hint):** Keeps the word's initial letter visible in clean isolated form (preserving hamzas on `أ`/`إ`) while redacting the rest; composes with Default, `ss01`, and `ss02`.
@@ -106,7 +106,7 @@ Tested end-to-end across **172 real Arabic fonts** (`64` Variable Fonts + `108` 
 2. **Pass 1 (`MFS 0`, 1,389-State Hopcroft DFA):** Runs the minimized sparse DFA (`L_elong(words) \ SAFE_ALLOWLIST`) in a single `O(N)` pass using 139 bin-packed `SingleSubst` helpers — catching arbitrary consecutive letter elongation (`حماااااار`) while strictly preserving doubled-letter minimums (`اللعين` never matches `العين`).
 3. **Pass 2 (`MFS 1`, Cross-Word Context):** Evaluates adjacent word tags across spaces using role-preserving T1 clones and 1-glyph LookAhead/Backtrack passes (`404` compiled rules from 17 specs) so overlapping multi-word insults (`أنت ابن الكلب`, `يا ملعون أبوك`, `أنت وسخة`) never consume shared context roles or downgrade T1 words, while rescuing benign collocations (`شرم الشيخ`, `يا كلب صيد`, `حمار وحشي`).
 4. **Pass 3 (`MFS 2`, `ReverseChainSingleSubst` Type 8):** Propagates `BAD_T1` / `BAD_T2` backwards to the word start, tags `FIRST` / `MID` / `LAST` / `SINGLE` caps, and deletes all unused internal marks (`MultipleSubst -> []`) before host `ccmp`/`init`/`medi`/`fina`/`rlig`/`calt` so clean words remain 100% bit-for-bit identical in `GPOS`.
-5. **Post-Arabic Stage (`ss04` → `ss01` → `ss02` → `ss03` → `clig`):** Ordered strictly by `LookupListIndex` inside HarfBuzz's shared post-Arabic discretionary stage — allowing lossless `ss04` reveal, `ss01` strictness promotion, `ss02` star switching, `ss03` first-letter isolation (including decomposing 2-letter ligatures), forward+backward harakat/hamza/ligated-diacritic suppression, seamless width-bucketed `COLR/CPAL` bar substitution, and final deletion of all Afaf control marks before `GPOS`.
+5. **Post-Arabic Stage (`ss04` → `ss01` → `ss02` → `ss03` → `liga`/`clig`):** Ordered strictly by `LookupListIndex` inside the shared post-Arabic discretionary stage — allowing lossless `ss04` reveal, `ss01` strictness promotion, `ss02` star switching, `ss03` first-letter isolation (including decomposing 2-letter ligatures), forward+backward harakat/hamza/ligated-diacritic suppression, seamless width-bucketed `COLR/CPAL` bar substitution, and spec-compliant `LigatureSubst` cleanup of all Afaf control marks before `GPOS` (zero `glyphCount == 0` `MultipleSubst` deletions for Apple CoreText / iOS Safari compatibility).
 
 ## Rebuild & Evaluate
 

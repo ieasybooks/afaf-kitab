@@ -446,10 +446,12 @@ def compile_afaf_font():
     mfs_ctx = [WEND, SEP] + res_glyphs
     # MFS 2 (PROP_SET): Q + L_MARK + TAT_MARK + res_glyphs + WEND + SEP + BAD_* (for ReverseChain & tagging!)
     mfs_prop = Q + L_MARK + [TAT_MARK, WEND, SEP] + res_glyphs + ALL_BAD_MARKS
-    # MFS 3 (BAD_ONLY_SET): ONLY ALL_BAD_MARKS (so post-shaping clig sees base/lig directly before BAD_*, ignoring hamza/harakat!)
+    # MFS 3 (BAD_ONLY_SET): ONLY ALL_BAD_MARKS (so post-shaping calt sees base/lig directly before BAD_*, ignoring hamza/harakat!)
     mfs_bad_only = list(ALL_BAD_MARKS)
     # MFS 4 (MARK_HIDE_SET): ALL_BAD_MARKS + HIDE_MARK + ALL original Kitab marks (for hiding harakat & decomposed hamzas!)
     mfs_mark_hide = ALL_BAD_MARKS + [HIDE_MARK] + orig_mark_glyphs
+    # MFS 5 (BLANK_ONLY_SET): ONLY BLANK (so spec-compliant LigatureSubst absorbs BLANK without illegal MultipleSubst -> []!)
+    mfs_blank_only = [BLANK]
 
     mgs = ot.MarkGlyphSetsDef()
     mgs.MarkSetTableFormat = 1
@@ -459,6 +461,7 @@ def compile_afaf_font():
         buildCoverage(mfs_prop, gmap),       # 2: PROP_SET
         buildCoverage(mfs_bad_only, gmap),   # 3: BAD_ONLY_SET
         buildCoverage(mfs_mark_hide, gmap),  # 4: MARK_HIDE_SET
+        buildCoverage(mfs_blank_only, gmap), # 5: BLANK_ONLY_SET
     ]
     mfs_offset = len(mgs.Coverage)
     if getattr(gdef, "MarkGlyphSetsDef", None) and gdef.MarkGlyphSetsDef.Coverage:
@@ -775,11 +778,42 @@ def compile_afaf_font():
     )
     add_ccmp(wrap_extension_lookup([st_pos_tag], flags=FLAG_IGNORE_BASES_LIGA_MFS, markFilterSet=2))
 
-    # 3c: Pre-shaping cleanup: DELETE all unused internal DFA / boundary marks (MultipleSubst -> [])!
-    #     Leaves zero stray blank marks in the buffer so Kitab's own ccmp/init/medi/fina/rlig/calt/GPOS
-    #     remains 100% bit-for-bit identical on clean text (0/6,236 Quran positioning diffs!).
-    delete_pre = {g: [] for g in (Q + L_MARK + [TAT_MARK, WEND, SEP, BLANK] + res_glyphs)}
-    add_ccmp(make_mult_lookup(delete_pre, flags=0))
+    # Helper: chunked Type 4 LigatureSubst wrapped in Type 7 Extension (100% OpenType & Apple CoreText legal!)
+    def make_lig_ext_lookup(lig_map: dict[str, list[tuple[list[str], str]]], flags: int = 0, mfs: int | None = None):
+        keys = sorted(lig_map.keys(), key=gmap.__getitem__)
+        subtables = []
+        chunk_size = 1200
+        for start in range(0, len(keys), chunk_size):
+            st = ot.LigatureSubst()
+            st.Format = 1
+            st.ligatures = {}
+            for k in keys[start : start + chunk_size]:
+                ligs = []
+                for comps, tgt in lig_map[k]:
+                    lig = ot.Ligature()
+                    lig.Component = list(comps)
+                    lig.CompCount = len(comps) + 1
+                    lig.LigGlyph = tgt
+                    ligs.append(lig)
+                st.ligatures[k] = ligs
+            subtables.append(st)
+        return wrap_extension_lookup(subtables, flags=flags, markFilterSet=mfs)
+
+    # 3c: Pre-shaping cleanup: collapse unused internal DFA/boundary marks -> BLANK (Type 1 SingleSubst),
+    #     then absorb all BLANKs via spec-compliant Type 4 LigatureSubst (`[base, BLANK+] -> base`, MFS 5)!
+    #     Zero illegal MultipleSubst `glyphCount == 0` deletions (Apple CoreText / iOS Safari compliant!) AND
+    #     zero stray BLANKs before Kitab's ccmp/init/medi/fina/rlig/calt/GPOS (0/6,236 Quran GPOS diffs!).
+    dead_pre = Q + L_MARK + [TAT_MARK, WEND, SEP] + res_glyphs
+    add_ccmp(make_single_lookup({g: BLANK for g in dead_pre}, flags=0))
+    absorb_pre_ligs = {
+        g: [
+            ([BLANK, BLANK, BLANK], g),
+            ([BLANK, BLANK], g),
+            ([BLANK], g),
+        ]
+        for g in p0_map
+    }
+    add_ccmp(make_lig_ext_lookup(absorb_pre_ligs, flags=FLAG_MFS_ONLY, mfs=5))
 
     # -----------------------------------------------------------------------
     # Shift Kitab's Original GSUB Lookups & Prepend Afaf Pre-Shaping Pipeline!
@@ -1061,12 +1095,21 @@ def compile_afaf_font():
             )
         )
 
-    # 5f: Final cleanup — DELETE all surviving Afaf control marks, HIDE_MARK & BLANK before GPOS!
-    final_delete_map = {g: [] for g in (ALL_BAD_MARKS + [HIDE_MARK, BLANK])}
-    add_clig(make_mult_lookup(final_delete_map, flags=0))
+    # 5f: Final cleanup — collapse all surviving Afaf control marks & HIDE_MARK -> BLANK (SingleSubst),
+    #     then absorb trailing BLANKs via textbook Base+Mark Type 4 LigatureSubst (zero MultipleSubst -> []
+    #     for Apple CoreText compliance, zero Mark+Base LigatureSets, and 100% bit-for-bit ss04 GPOS parity!).
+    add_clig(make_single_lookup({g: BLANK for g in (ALL_BAD_MARKS + [HIDE_MARK])}, flags=0))
+    absorb_post_ligs: dict[str, list[tuple[list[str], str]]] = {
+        g: [([BLANK, BLANK], g), ([BLANK], g)]
+        for g in (list(BAR_GLYPHS.values()) + [STAR_G])
+    }
+    for g in orig_base_lig_glyphs:
+        absorb_post_ligs.setdefault(g, [([BLANK, BLANK, BLANK], g), ([BLANK, BLANK], g), ([BLANK], g)])
+    add_clig(make_lig_ext_lookup(absorb_post_ligs, flags=FLAG_MFS_ONLY, mfs=5))
 
     # -----------------------------------------------------------------------
-    # Wire Post-Shaping Features (clig + ss01..ss04) keeping FeatureList strictly sorted!
+    # Wire Post-Shaping Features (calt + ss01..ss04) keeping FeatureList strictly sorted!
+    # Using `calt` (not `clig`) matches PoetryKitab & TashkeelKitab for full iOS Safari / CoreText support!
     # -----------------------------------------------------------------------
     def attach_feature_sorted(tag: str, lk_indices: list[int]):
         found = False
@@ -1113,6 +1156,9 @@ def compile_afaf_font():
     attach_feature_sorted("ss02", [lk_ss02])
     attach_feature_sorted("ss03", [lk_ss03_a, lk_ss03_b])
     attach_feature_sorted("ss04", [lk_ss04])
+    # Wire post-shaping redaction into BOTH `liga` AND `clig` (shared Stage 4 with ss01..ss04, deduplicated by
+    # LookupListIndex!) so it works in CoreText/iOS Safari (<textarea> & div), Chrome/HarfBuzz, Firefox, and Word!
+    attach_feature_sorted("liga", clig_lks)
     attach_feature_sorted("clig", clig_lks)
 
     # Update font metadata

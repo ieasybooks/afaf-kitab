@@ -300,6 +300,20 @@ def run_unit_suite(afaf_hb: hb.Font, kitab_hb: hb.Font) -> tuple[int, int, list[
         af_c = [(g, p) for g, p in zip(g_af, p_af) if g != "af_blank"]
         check(f"Parity/{idx}", af_c == list(zip(g_kb, p_kb)))
 
+    # Verify OpenType / Apple CoreText compliance: zero MultipleSubst glyphCount == 0 deletions!
+    afaf_tt = TTFont(str(AFAF_TTF))
+    empty_ms = sum(
+        1
+        for lk in afaf_tt["GSUB"].table.LookupList.Lookup
+        for st in lk.SubTable
+        for inner in [st.ExtSubTable if lk.LookupType == 7 else st]
+        if (st.ExtensionLookupType if lk.LookupType == 7 else lk.LookupType) == 2
+        for v in inner.mapping.values()
+        if len(v) == 0
+    )
+    afaf_tt.close()
+    check("OpenType/no_empty_MultipleSubst", empty_ms == 0, f"empty_MultipleSubst={empty_ms}")
+
     return passed, failed, failures
 
 

@@ -42,8 +42,8 @@
 }
 @font-face {
   font-family: "Afaf Kitab";
-  src: url("./AfafKitab.woff2") format("woff2"),
-       url("./AfafKitab.ttf") format("truetype");
+  src: url("./AfafKitab.woff2?v=2.3") format("woff2"),
+       url("./AfafKitab.ttf?v=2.3") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: block;
@@ -294,13 +294,14 @@ code {
 /* Font styling & OpenType Modes */
 .af-font {
   font-family: "Afaf Kitab", "Kitab Plain", serif;
+  font-variant-ligatures: common-ligatures contextual;
   font-palette: --af-ink;
 }
 .af-font.plain { font-family: "Kitab Plain", serif; }
-.af-font.pal-ink { font-palette: --af-ink; }
-.af-font.pal-dark { font-palette: --af-dark; background: var(--dark-bg); color: var(--dark-ink); }
-.af-font.pal-mist { font-palette: --af-mist; }
-.af-font.pal-crimson { font-palette: --af-crimson; }
+.af-font.pal-ink, textarea#hero-proof.pal-ink { font-palette: --af-ink; }
+.af-font.pal-dark, textarea#hero-proof.pal-dark { font-palette: --af-dark; background: var(--dark-bg); color: var(--dark-ink); }
+.af-font.pal-mist, textarea#hero-proof.pal-mist { font-palette: --af-mist; }
+.af-font.pal-crimson, textarea#hero-proof.pal-crimson { font-palette: --af-crimson; }
 
 .af-font.mode-default { font-feature-settings: normal; }
 .af-font.mode-strict { font-feature-settings: "ss01" 1; }
@@ -824,12 +825,13 @@ tr:last-child td { border-bottom: 0; }
 }
 .af-user-font {
   font-family: "Afaf User Font", "IBM Plex Sans Arabic", serif;
+  font-variant-ligatures: common-ligatures contextual;
   font-palette: --af-user-ink;
 }
-.af-user-font.pal-ink { font-palette: --af-user-ink; }
-.af-user-font.pal-dark { font-palette: --af-user-dark; background: var(--dark-bg); color: var(--dark-ink); }
-.af-user-font.pal-mist { font-palette: --af-user-mist; }
-.af-user-font.pal-crimson { font-palette: --af-user-crimson; }
+.af-user-font.pal-ink, textarea#patcher-preview.pal-ink { font-palette: --af-user-ink; }
+.af-user-font.pal-dark, textarea#patcher-preview.pal-dark { font-palette: --af-user-dark; background: var(--dark-bg); color: var(--dark-ink); }
+.af-user-font.pal-mist, textarea#patcher-preview.pal-mist { font-palette: --af-user-mist; }
+.af-user-font.pal-crimson, textarea#patcher-preview.pal-crimson { font-palette: --af-user-crimson; }
 .af-user-font.mode-default { font-feature-settings: normal; }
 .af-user-font.mode-strict { font-feature-settings: "ss01" 1; }
 .af-user-font.mode-stars { font-feature-settings: "ss02" 1; }
@@ -891,4 +893,5 @@ tr:last-child td { border-bottom: 0; }
 }
 @media (max-width: 520px) {
   .stats-grid, .pstats-grid { grid-template-columns: 1fr; }
+  #hero-proof { min-height: 272px; font-size: 22px; padding: 16px 18px; }
 }

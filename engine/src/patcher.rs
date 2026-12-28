@@ -22,9 +22,9 @@ use write_fonts::{
         gdef::{Gdef, GlyphClassDef, MarkGlyphSets},
         glyf::SimpleGlyph,
         gsub::{
-            ExtensionSubtable, ExtensionSubstFormat1, Gsub, MultipleSubstFormat1,
-            ReverseChainSingleSubstFormat1, Sequence, SingleSubst, SubstitutionChainContext,
-            SubstitutionLookup,
+            ExtensionSubtable, ExtensionSubstFormat1, Gsub, Ligature, LigatureSet,
+            LigatureSubstFormat1, MultipleSubstFormat1, ReverseChainSingleSubstFormat1, Sequence,
+            SingleSubst, SubstitutionChainContext, SubstitutionLookup,
         },
         head::Head,
         hhea::Hhea,
@@ -71,6 +71,7 @@ pub struct PatchStats {
     pub original_glyphs: usize,
     pub added_glyphs: usize,
     pub total_glyphs: usize,
+    pub blank_gid: u16,
     pub bar_gid_start: u16,
     pub star_gid: u16,
     pub original_lookups: usize,
@@ -163,6 +164,41 @@ fn make_single_ext_lookup(
     if exts.is_empty() {
         let st = SingleSubst::format_2(CoverageTable::default(), vec![]);
         exts.push(ExtensionSubtable::Single(ExtensionSubstFormat1::new(1, st)));
+    }
+    let mut lk = Lookup::new(flags, exts);
+    lk.mark_filtering_set = mfs;
+    SubstitutionLookup::Extension(lk)
+}
+
+fn make_lig_ext_lookup(
+    mapping: &BTreeMap<GlyphId16, Vec<(Vec<GlyphId16>, GlyphId16)>>,
+    flags: LookupFlag,
+    mfs: Option<u16>,
+) -> SubstitutionLookup {
+    // Chunk Type 4 LigatureSubst subtables wrapped in Type 7 Extension so even 13k+ glyph fonts
+    // (FreeSerif) stay well inside 16-bit LigatureSubst offsets — 100% OpenType & CoreText legal!
+    const MAX_PER_SUBTABLE: usize = 1200;
+    let items: Vec<(GlyphId16, &Vec<(Vec<GlyphId16>, GlyphId16)>)> =
+        mapping.iter().map(|(&k, v)| (k, v)).collect();
+    let mut exts = Vec::new();
+    for chunk in items.chunks(MAX_PER_SUBTABLE) {
+        let cov: Vec<GlyphId16> = chunk.iter().map(|(k, _)| *k).collect();
+        let lig_sets: Vec<LigatureSet> = chunk
+            .iter()
+            .map(|(_, entries)| {
+                let ligs = entries
+                    .iter()
+                    .map(|(comps, tgt)| Ligature::new(*tgt, comps.clone()))
+                    .collect();
+                LigatureSet::new(ligs)
+            })
+            .collect();
+        let st = LigatureSubstFormat1::new(cov.into_iter().collect(), lig_sets);
+        exts.push(ExtensionSubtable::Ligature(ExtensionSubstFormat1::new(4, st)));
+    }
+    if exts.is_empty() {
+        let st = LigatureSubstFormat1::new(CoverageTable::default(), vec![]);
+        exts.push(ExtensionSubtable::Ligature(ExtensionSubstFormat1::new(4, st)));
     }
     let mut lk = Lookup::new(flags, exts);
     lk.mark_filtering_set = mfs;
@@ -1669,14 +1705,40 @@ pub fn patch_ttf_with_bundle(
     let mfs_id_prop = mfs_base + 2;
     let mfs_id_bad_only = mfs_base + 3;
     let mfs_id_mark_hide = mfs_base + 4;
+    let mfs_id_blank_only = mfs_base + 5;
+
+    let mut mfs_blank_only = vec![blank];
+    // Include any glyph emitted in Pass 0a that a host font misclassified as GDEF Mark (e.g. Qahiri `space`!)
+    // so `absorb_pre_ligs` sees it directly as component 0 instead of skipping it and merging clusters!
+    for &cp in &[
+        0x0020u32, 0x00A0, 0x060C, 0x061B, 0x061F, 0x002E, 0x002C, 0x0021, 0x003F, 0x003A,
+        0x003B, 0x002D, 0x0028, 0x0029, 0x00AB, 0x00BB, 0x0022, 0x0027, 0x002F, 0x2013, 0x2014,
+    ] {
+        if let Some(g) = cmap.map_codepoint(cp).and_then(|gid| GlyphId16::try_from(gid).ok()) {
+            if gdef_class_map.get(&g) == Some(&3) {
+                mfs_blank_only.push(g);
+            }
+        }
+    }
+    for &g in arabic_gid_to_cidx.keys() {
+        if gdef_class_map.get(&g) == Some(&3) {
+            mfs_blank_only.push(g);
+        }
+    }
+    if let Some(tg) = tatweel_gid {
+        if gdef_class_map.get(&tg) == Some(&3) {
+            mfs_blank_only.push(tg);
+        }
+    }
 
     all_mfs_covs.push(make_coverage(mfs_dfa));
     all_mfs_covs.push(make_coverage(mfs_ctx));
     all_mfs_covs.push(make_coverage(mfs_prop));
     all_mfs_covs.push(make_coverage(mfs_bad_only));
     all_mfs_covs.push(make_coverage(mfs_mark_hide));
+    all_mfs_covs.push(make_coverage(mfs_blank_only));
     let mfs_id_host_marks_only: Option<u16> = if !orig_mark_gids.is_empty() {
-        let id = mfs_base + 5;
+        let id = mfs_base + 6;
         all_mfs_covs.push(make_coverage(orig_mark_gids.iter().copied()));
         Some(id)
     } else {
@@ -2281,21 +2343,39 @@ pub fn patch_ttf_with_bundle(
         ),
     );
 
-    // 3c: Pre-shaping cleanup: DELETE all unused internal DFA/boundary marks (MultipleSubst -> [])!
-    //     Clean words enter the host font's ccmp/init/medi/fina/rlig/calt/GPOS with ZERO extra marks!
-    let mut delete_pre: BTreeMap<GlyphId16, Vec<GlyphId16>> = BTreeMap::new();
+    // 3c: Pre-shaping cleanup: collapse unused internal DFA/boundary marks -> `blank` (SingleSubst),
+    //     then absorb all `blank`s via spec-compliant Type 4 LigatureSubst (`[g, blank+] -> g`, MFS blank_only)!
+    //     Zero illegal MultipleSubst `glyphCount == 0` deletions (Apple CoreText / iOS Safari compliant!)
+    //     AND clean words enter host ccmp/init/medi/fina/rlig/calt/GPOS with ZERO stray marks!
+    let mut dead_pre_map: BTreeMap<GlyphId16, GlyphId16> = BTreeMap::new();
     for &g in q_marks
         .iter()
         .chain(l_marks.iter())
-        .chain([tat_mark, wend, sep, blank].iter())
+        .chain([tat_mark, wend, sep].iter())
         .chain(res_glyphs.iter())
     {
-        delete_pre.insert(g, vec![]);
+        dead_pre_map.insert(g, blank);
     }
     add_ccmp(
         &mut pre_lookups,
         &mut ccmp_main,
-        make_mult_ext_lookup(&delete_pre, LookupFlag::empty(), None),
+        make_single_ext_lookup(&dead_pre_map, LookupFlag::empty(), None),
+    );
+    let mut absorb_pre_ligs: BTreeMap<GlyphId16, Vec<(Vec<GlyphId16>, GlyphId16)>> = BTreeMap::new();
+    for &g in p0_map.keys() {
+        absorb_pre_ligs.insert(
+            g,
+            vec![
+                (vec![blank, blank, blank], g),
+                (vec![blank, blank], g),
+                (vec![blank], g),
+            ],
+        );
+    }
+    add_ccmp(
+        &mut pre_lookups,
+        &mut ccmp_main,
+        make_lig_ext_lookup(&absorb_pre_ligs, flag_mfs_only(), Some(mfs_id_blank_only)),
     );
 
     // 8. Shift host GSUB lookups & prepend pre_lookups!
@@ -3043,21 +3123,45 @@ pub fn patch_ttf_with_bundle(
         }
     }
 
-    // 5f: Final cleanup — DELETE all surviving Afaf control marks, HIDE_MARK & BLANK before GPOS!
-    let mut final_delete: BTreeMap<GlyphId16, Vec<GlyphId16>> =
-        all_bad_marks.iter().map(|&g| (g, vec![])).collect();
-    final_delete.insert(hide_mark, vec![]);
-    final_delete.insert(blank, vec![]);
+    // 5f: Final cleanup — collapse all surviving Afaf control marks & HIDE_MARK -> `blank` (SingleSubst),
+    //     then absorb trailing `blank`s via textbook Base+Mark Type 4 LigatureSubst (zero MultipleSubst -> []
+    //     for Apple CoreText compliance, zero Mark+Base LigatureSets, and 100% bit-for-bit ss04 GPOS parity!).
+    let mut final_blank_map: BTreeMap<GlyphId16, GlyphId16> =
+        all_bad_marks.iter().map(|&g| (g, blank)).collect();
+    final_blank_map.insert(hide_mark, blank);
     clig_lks.push(add_post(
         &mut host_gsub,
-        make_mult_ext_lookup(&final_delete, LookupFlag::empty(), None),
+        make_single_ext_lookup(&final_blank_map, LookupFlag::empty(), None),
+    ));
+
+    let mut absorb_post_ligs: BTreeMap<GlyphId16, Vec<(Vec<GlyphId16>, GlyphId16)>> =
+        BTreeMap::new();
+    for &g in bar_gids.values().chain(std::iter::once(&star_gid)) {
+        absorb_post_ligs.insert(g, vec![(vec![blank, blank], g), (vec![blank], g)]);
+    }
+    for &g in &orig_base_lig_gids {
+        // 2- or 3-letter host ligatures (e.g. IBM Plex/Cairo `شر` -> `uniFD0D`, `للا`) carry 2-3 `blank`s in ss04!
+        absorb_post_ligs.entry(g).or_insert_with(|| {
+            vec![
+                (vec![blank, blank, blank], g),
+                (vec![blank, blank], g),
+                (vec![blank], g),
+            ]
+        });
+    }
+    clig_lks.push(add_post(
+        &mut host_gsub,
+        make_lig_ext_lookup(&absorb_post_ligs, flag_mfs_only(), Some(mfs_id_blank_only)),
     ));
 
     // Wire post-shaping features cleanly across ALL ScriptRecords/LangSyses!
+    // Wire redaction into BOTH `liga` and `clig` (shared Stage 4 with ss01..ss04, deduplicated by
+    // LookupListIndex!) so Apple CoreText / iOS Safari (<textarea> & div), HarfBuzz, and Word all apply it!
     wire_feature_everywhere(&mut host_gsub, Tag::new(b"ss01"), &[lk_ss01], false);
     wire_feature_everywhere(&mut host_gsub, Tag::new(b"ss02"), &[lk_ss02], false);
     wire_feature_everywhere(&mut host_gsub, Tag::new(b"ss03"), &[lk_ss03_a, lk_ss03_b], false);
     wire_feature_everywhere(&mut host_gsub, Tag::new(b"ss04"), &[lk_ss04], false);
+    wire_feature_everywhere(&mut host_gsub, Tag::new(b"liga"), &clig_lks, false);
     wire_feature_everywhere(&mut host_gsub, Tag::new(b"clig"), &clig_lks, false);
 
     // Promote ALL lookups in large GSUB tables (e.g. Gulzar, Noto Nastaliq, FreeSerif) to Type 7 Extension
@@ -3286,6 +3390,7 @@ pub fn patch_ttf_with_bundle(
         original_glyphs: old_num_glyphs,
         added_glyphs,
         total_glyphs,
+        blank_gid: blank.to_u16(),
         bar_gid_start,
         star_gid: star_gid.to_u16(),
         original_lookups,

@@ -8,7 +8,7 @@
   "chrome_ots_passed": 172,
   "vf_feature_variations_passed": true,
   "wasm_abi_passed": true,
-  "avg_patch_ms": 1094.0,
+  "avg_patch_ms": 1638.0,
   "failures": [],
   "ots_failures": [],
   "fonts": [
@@ -18,13 +18,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 552.3,
+      "patch_ms": 609.3,
       "errors": [],
       "family": "Afaf Alan Sans Light",
       "subfamily": "Light",
       "orig_glyphs": 288,
       "total_glyphs": 1836,
-      "woff2_kb": 48.1
+      "woff2_kb": 50.2
     },
     {
       "file": "Alan_Sans__variable.ttf",
@@ -32,13 +32,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 570.7,
+      "patch_ms": 564.6,
       "errors": [],
       "family": "Afaf Alan Sans Light",
       "subfamily": "Light",
       "orig_glyphs": 288,
       "total_glyphs": 1836,
-      "woff2_kb": 48.3
+      "woff2_kb": 50.5
     },
     {
       "file": "Alan_Sans__w400_full.ttf",
@@ -46,13 +46,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 797.3,
+      "patch_ms": 820.8,
       "errors": [],
       "family": "Afaf Alan Sans",
       "subfamily": "Regular",
       "orig_glyphs": 695,
       "total_glyphs": 2243,
-      "woff2_kb": 64.1
+      "woff2_kb": 68.2
     },
     {
       "file": "Alan_Sans__w700_full.ttf",
@@ -60,13 +60,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 761.9,
+      "patch_ms": 884.7,
       "errors": [],
       "family": "Afaf Alan Sans",
       "subfamily": "Bold",
       "orig_glyphs": 695,
       "total_glyphs": 2243,
-      "woff2_kb": 64.2
+      "woff2_kb": 68.3
     },
     {
       "file": "Alexandria__VF.ttf",
@@ -74,13 +74,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 734.5,
+      "patch_ms": 729.0,
       "errors": [],
       "family": "Afaf Alexandria",
       "subfamily": "Regular",
       "orig_glyphs": 325,
       "total_glyphs": 1869,
-      "woff2_kb": 55.3
+      "woff2_kb": 57.2
     },
     {
       "file": "Alexandria__variable.ttf",
@@ -88,13 +88,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 780.0,
+      "patch_ms": 682.7,
       "errors": [],
       "family": "Afaf Alexandria",
       "subfamily": "Regular",
       "orig_glyphs": 325,
       "total_glyphs": 1869,
-      "woff2_kb": 55.2
+      "woff2_kb": 57.2
     },
     {
       "file": "Alexandria__w400_full.ttf",
@@ -102,13 +102,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 756.1,
+      "patch_ms": 1090.0,
       "errors": [],
       "family": "Afaf Alexandria",
       "subfamily": "Regular",
       "orig_glyphs": 1134,
       "total_glyphs": 2682,
-      "woff2_kb": 61.7
+      "woff2_kb": 68.6
     },
     {
       "file": "Alexandria__w700_full.ttf",
@@ -116,13 +116,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 778.4,
+      "patch_ms": 1006.3,
       "errors": [],
       "family": "Afaf Alexandria",
       "subfamily": "Bold",
       "orig_glyphs": 1137,
       "total_glyphs": 2685,
-      "woff2_kb": 63.7
+      "woff2_kb": 70.6
     },
     {
       "file": "Alkalami__w400_full.ttf",
@@ -130,13 +130,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 669.8,
+      "patch_ms": 1046.8,
       "errors": [],
       "family": "Afaf Alkalami",
       "subfamily": "Regular",
       "orig_glyphs": 949,
       "total_glyphs": 2497,
-      "woff2_kb": 71.9
+      "woff2_kb": 78.1
     },
     {
       "file": "Almarai__w400_full.ttf",
@@ -144,13 +144,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 760.0,
+      "patch_ms": 890.6,
       "errors": [],
       "family": "Afaf Almarai",
       "subfamily": "Regular",
       "orig_glyphs": 531,
       "total_glyphs": 2079,
-      "woff2_kb": 72.6
+      "woff2_kb": 76.5
     },
     {
       "file": "Almarai__w700_full.ttf",
@@ -158,13 +158,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 744.6,
+      "patch_ms": 846.7,
       "errors": [],
       "family": "Afaf Almarai Bold",
       "subfamily": "Regular",
       "orig_glyphs": 531,
       "total_glyphs": 2079,
-      "woff2_kb": 74.3
+      "woff2_kb": 77.8
     },
     {
       "file": "Alyamama__VF.ttf",
@@ -172,13 +172,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 608.1,
+      "patch_ms": 853.4,
       "errors": [],
       "family": "Afaf Alyamama Light",
       "subfamily": "Light",
       "orig_glyphs": 434,
       "total_glyphs": 1978,
-      "woff2_kb": 53.4
+      "woff2_kb": 56.2
     },
     {
       "file": "Alyamama__variable.ttf",
@@ -186,13 +186,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 502.5,
+      "patch_ms": 692.4,
       "errors": [],
       "family": "Afaf Alyamama Light",
       "subfamily": "Light",
       "orig_glyphs": 434,
       "total_glyphs": 1978,
-      "woff2_kb": 53.4
+      "woff2_kb": 56.2
     },
     {
       "file": "Alyamama__w400_full.ttf",
@@ -200,13 +200,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 815.7,
+      "patch_ms": 1040.5,
       "errors": [],
       "family": "Afaf Alyamama",
       "subfamily": "Regular",
       "orig_glyphs": 1108,
       "total_glyphs": 2656,
-      "woff2_kb": 70.5
+      "woff2_kb": 77.8
     },
     {
       "file": "Alyamama__w700_full.ttf",
@@ -214,13 +214,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 852.3,
+      "patch_ms": 1072.5,
       "errors": [],
       "family": "Afaf Alyamama",
       "subfamily": "Bold",
       "orig_glyphs": 1108,
       "total_glyphs": 2656,
-      "woff2_kb": 71.1
+      "woff2_kb": 78.1
     },
     {
       "file": "Amiri_Quran__w400_full.ttf",
@@ -228,13 +228,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 669.1,
+      "patch_ms": 959.8,
       "errors": [],
       "family": "Afaf Amiri Quran",
       "subfamily": "Regular",
       "orig_glyphs": 1351,
       "total_glyphs": 2899,
-      "woff2_kb": 84.7
+      "woff2_kb": 93.7
     },
     {
       "file": "Amiri__w400_full.ttf",
@@ -242,13 +242,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 2213.0,
+      "patch_ms": 4387.9,
       "errors": [],
       "family": "Afaf Amiri",
       "subfamily": "Regular",
       "orig_glyphs": 5976,
       "total_glyphs": 7524,
-      "woff2_kb": 166.6
+      "woff2_kb": 208.5
     },
     {
       "file": "Amiri__w700_full.ttf",
@@ -256,13 +256,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 2383.2,
+      "patch_ms": 4705.2,
       "errors": [],
       "family": "Afaf Amiri",
       "subfamily": "Bold",
       "orig_glyphs": 5824,
       "total_glyphs": 7372,
-      "woff2_kb": 160.2
+      "woff2_kb": 200.2
     },
     {
       "file": "Aref_Ruqaa_Ink__w400_full.ttf",
@@ -270,13 +270,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1773.4,
+      "patch_ms": 2217.0,
       "errors": [],
       "family": "Afaf Aref Ruqaa Ink",
       "subfamily": "Regular",
       "orig_glyphs": 1192,
       "total_glyphs": 2740,
-      "woff2_kb": 178.3
+      "woff2_kb": 186.2
     },
     {
       "file": "Aref_Ruqaa_Ink__w700_full.ttf",
@@ -284,13 +284,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 2003.7,
+      "patch_ms": 2529.4,
       "errors": [],
       "family": "Afaf Aref Ruqaa Ink",
       "subfamily": "Bold",
       "orig_glyphs": 1189,
       "total_glyphs": 2737,
-      "woff2_kb": 199.5
+      "woff2_kb": 207.3
     },
     {
       "file": "Aref_Ruqaa__w400_full.ttf",
@@ -298,13 +298,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 707.8,
+      "patch_ms": 737.8,
       "errors": [],
       "family": "Afaf Aref Ruqaa",
       "subfamily": "Regular",
       "orig_glyphs": 732,
       "total_glyphs": 2280,
-      "woff2_kb": 75.8
+      "woff2_kb": 80.3
     },
     {
       "file": "Aref_Ruqaa__w700_full.ttf",
@@ -312,13 +312,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 817.0,
+      "patch_ms": 821.8,
       "errors": [],
       "family": "Afaf Aref Ruqaa",
       "subfamily": "Bold",
       "orig_glyphs": 732,
       "total_glyphs": 2280,
-      "woff2_kb": 83.1
+      "woff2_kb": 87.3
     },
     {
       "file": "Badeen_Display__w400_full.ttf",
@@ -326,13 +326,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 545.7,
+      "patch_ms": 848.6,
       "errors": [],
       "family": "Afaf Badeen Display",
       "subfamily": "Regular",
       "orig_glyphs": 603,
       "total_glyphs": 2135,
-      "woff2_kb": 47.5
+      "woff2_kb": 51.1
     },
     {
       "file": "Baloo_Bhaijaan_2__VF.ttf",
@@ -340,13 +340,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 606.4,
+      "patch_ms": 1131.4,
       "errors": [],
       "family": "Afaf Baloo Bhaijaan 2",
       "subfamily": "Regular",
       "orig_glyphs": 477,
       "total_glyphs": 2021,
-      "woff2_kb": 62.2
+      "woff2_kb": 65.1
     },
     {
       "file": "Baloo_Bhaijaan_2__variable.ttf",
@@ -354,13 +354,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 612.2,
+      "patch_ms": 990.4,
       "errors": [],
       "family": "Afaf Baloo Bhaijaan 2",
       "subfamily": "Regular",
       "orig_glyphs": 477,
       "total_glyphs": 2021,
-      "woff2_kb": 62.0
+      "woff2_kb": 65.2
     },
     {
       "file": "Baloo_Bhaijaan_2__w400_full.ttf",
@@ -368,13 +368,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 949.7,
+      "patch_ms": 1523.7,
       "errors": [],
       "family": "Afaf Baloo Bhaijaan 2",
       "subfamily": "Regular",
       "orig_glyphs": 1248,
       "total_glyphs": 2796,
-      "woff2_kb": 87.5
+      "woff2_kb": 95.0
     },
     {
       "file": "Baloo_Bhaijaan_2__w700_full.ttf",
@@ -382,13 +382,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 939.9,
+      "patch_ms": 1437.6,
       "errors": [],
       "family": "Afaf Baloo Bhaijaan 2",
       "subfamily": "Bold",
       "orig_glyphs": 1248,
       "total_glyphs": 2796,
-      "woff2_kb": 90.5
+      "woff2_kb": 97.9
     },
     {
       "file": "Beiruti__VF.ttf",
@@ -396,13 +396,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 919.0,
+      "patch_ms": 1002.7,
       "errors": [],
       "family": "Afaf Beiruti",
       "subfamily": "Regular",
       "orig_glyphs": 442,
       "total_glyphs": 1986,
-      "woff2_kb": 81.2
+      "woff2_kb": 84.0
     },
     {
       "file": "Beiruti__variable.ttf",
@@ -410,13 +410,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 950.2,
+      "patch_ms": 984.3,
       "errors": [],
       "family": "Afaf Beiruti",
       "subfamily": "Regular",
       "orig_glyphs": 442,
       "total_glyphs": 1986,
-      "woff2_kb": 81.2
+      "woff2_kb": 84.5
     },
     {
       "file": "Beiruti__w400_full.ttf",
@@ -424,13 +424,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1072.8,
+      "patch_ms": 1604.9,
       "errors": [],
       "family": "Afaf Beiruti",
       "subfamily": "Regular",
       "orig_glyphs": 1459,
       "total_glyphs": 3007,
-      "woff2_kb": 85.2
+      "woff2_kb": 99.7
     },
     {
       "file": "Beiruti__w700_full.ttf",
@@ -438,13 +438,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1166.9,
+      "patch_ms": 2094.6,
       "errors": [],
       "family": "Afaf Beiruti",
       "subfamily": "Bold",
       "orig_glyphs": 1459,
       "total_glyphs": 3003,
-      "woff2_kb": 88.4
+      "woff2_kb": 103.4
     },
     {
       "file": "Blaka_Hollow__w400_full.ttf",
@@ -452,13 +452,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 621.6,
+      "patch_ms": 923.9,
       "errors": [],
       "family": "Afaf Blaka Hollow",
       "subfamily": "Regular",
       "orig_glyphs": 598,
       "total_glyphs": 2146,
-      "woff2_kb": 53.9
+      "woff2_kb": 57.5
     },
     {
       "file": "Blaka_Ink__w400_full.ttf",
@@ -466,13 +466,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1273.2,
+      "patch_ms": 1912.4,
       "errors": [],
       "family": "Afaf Blaka Ink",
       "subfamily": "Regular",
       "orig_glyphs": 1159,
       "total_glyphs": 2695,
-      "woff2_kb": 99.4
+      "woff2_kb": 106.6
     },
     {
       "file": "Blaka__w400_full.ttf",
@@ -480,13 +480,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 473.6,
+      "patch_ms": 844.4,
       "errors": [],
       "family": "Afaf Blaka",
       "subfamily": "Regular",
       "orig_glyphs": 598,
       "total_glyphs": 2146,
-      "woff2_kb": 46.8
+      "woff2_kb": 50.6
     },
     {
       "file": "Cairo_Play__VF.ttf",
@@ -494,13 +494,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 775.6,
+      "patch_ms": 1334.9,
       "errors": [],
       "family": "Afaf Cairo Play",
       "subfamily": "Regular",
       "orig_glyphs": 908,
       "total_glyphs": 2452,
-      "woff2_kb": 66.6
+      "woff2_kb": 72.9
     },
     {
       "file": "Cairo_Play__variable.ttf",
@@ -508,13 +508,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 765.9,
+      "patch_ms": 1700.8,
       "errors": [],
       "family": "Afaf Cairo Play",
       "subfamily": "Regular",
       "orig_glyphs": 908,
       "total_glyphs": 2452,
-      "woff2_kb": 67.2
+      "woff2_kb": 72.9
     },
     {
       "file": "Cairo_Play__w400_full.ttf",
@@ -522,13 +522,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 995.4,
+      "patch_ms": 1910.1,
       "errors": [],
       "family": "Afaf Cairo Play",
       "subfamily": "Regular",
       "orig_glyphs": 1898,
       "total_glyphs": 3446,
-      "woff2_kb": 75.8
+      "woff2_kb": 86.9
     },
     {
       "file": "Cairo_Play__w700_full.ttf",
@@ -536,13 +536,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1124.2,
+      "patch_ms": 1812.7,
       "errors": [],
       "family": "Afaf Cairo Play",
       "subfamily": "Bold",
       "orig_glyphs": 1898,
       "total_glyphs": 3442,
-      "woff2_kb": 77.1
+      "woff2_kb": 87.9
     },
     {
       "file": "Cairo__VF.ttf",
@@ -550,13 +550,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 556.7,
+      "patch_ms": 813.9,
       "errors": [],
       "family": "Afaf Cairo",
       "subfamily": "Regular",
       "orig_glyphs": 393,
       "total_glyphs": 1937,
-      "woff2_kb": 55.6
+      "woff2_kb": 57.9
     },
     {
       "file": "Cairo__variable.ttf",
@@ -564,13 +564,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 658.4,
+      "patch_ms": 871.7,
       "errors": [],
       "family": "Afaf Cairo",
       "subfamily": "Regular",
       "orig_glyphs": 393,
       "total_glyphs": 1937,
-      "woff2_kb": 55.5
+      "woff2_kb": 58.1
     },
     {
       "file": "Cairo__w400_full.ttf",
@@ -578,13 +578,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 742.1,
+      "patch_ms": 1070.7,
       "errors": [],
       "family": "Afaf Cairo",
       "subfamily": "Regular",
       "orig_glyphs": 822,
       "total_glyphs": 2370,
-      "woff2_kb": 59.0
+      "woff2_kb": 64.1
     },
     {
       "file": "Cairo__w700_full.ttf",
@@ -592,13 +592,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 741.7,
+      "patch_ms": 981.1,
       "errors": [],
       "family": "Afaf Cairo",
       "subfamily": "Bold",
       "orig_glyphs": 822,
       "total_glyphs": 2366,
-      "woff2_kb": 59.9
+      "woff2_kb": 64.9
     },
     {
       "file": "Cascadia_Code__VF.ttf",
@@ -606,13 +606,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 891.6,
+      "patch_ms": 1313.2,
       "errors": [],
       "family": "Afaf Cascadia Code",
       "subfamily": "Regular",
       "orig_glyphs": 1144,
       "total_glyphs": 2660,
-      "woff2_kb": 96.2
+      "woff2_kb": 101.6
     },
     {
       "file": "Cascadia_Code__variable.ttf",
@@ -620,13 +620,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 983.6,
+      "patch_ms": 1249.0,
       "errors": [],
       "family": "Afaf Cascadia Code",
       "subfamily": "Regular",
       "orig_glyphs": 1144,
       "total_glyphs": 2660,
-      "woff2_kb": 88.6
+      "woff2_kb": 94.8
     },
     {
       "file": "Cascadia_Code__w400_full.ttf",
@@ -634,13 +634,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 2365.8,
+      "patch_ms": 4323.8,
       "errors": [],
       "family": "Afaf Cascadia Code",
       "subfamily": "Regular",
       "orig_glyphs": 4213,
       "total_glyphs": 5729,
-      "woff2_kb": 157.4
+      "woff2_kb": 178.5
     },
     {
       "file": "Cascadia_Code__w700_full.ttf",
@@ -648,13 +648,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 2251.3,
+      "patch_ms": 4137.8,
       "errors": [],
       "family": "Afaf Cascadia Code",
       "subfamily": "Bold",
       "orig_glyphs": 4219,
       "total_glyphs": 5735,
-      "woff2_kb": 158.6
+      "woff2_kb": 179.1
     },
     {
       "file": "Cascadia_Mono__VF.ttf",
@@ -662,13 +662,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 912.1,
+      "patch_ms": 1435.3,
       "errors": [],
       "family": "Afaf Cascadia Mono",
       "subfamily": "Regular",
       "orig_glyphs": 947,
       "total_glyphs": 2463,
-      "woff2_kb": 84.0
+      "woff2_kb": 90.3
     },
     {
       "file": "Cascadia_Mono__variable.ttf",
@@ -676,13 +676,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 892.2,
+      "patch_ms": 1319.0,
       "errors": [],
       "family": "Afaf Cascadia Mono",
       "subfamily": "Regular",
       "orig_glyphs": 947,
       "total_glyphs": 2463,
-      "woff2_kb": 77.3
+      "woff2_kb": 83.2
     },
     {
       "file": "Cascadia_Mono__w400_full.ttf",
@@ -690,13 +690,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1977.0,
+      "patch_ms": 3712.8,
       "errors": [],
       "family": "Afaf Cascadia Mono",
       "subfamily": "Regular",
       "orig_glyphs": 3852,
       "total_glyphs": 5368,
-      "woff2_kb": 135.7
+      "woff2_kb": 152.3
     },
     {
       "file": "Cascadia_Mono__w700_full.ttf",
@@ -704,13 +704,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 2009.2,
+      "patch_ms": 3686.7,
       "errors": [],
       "family": "Afaf Cascadia Mono",
       "subfamily": "Bold",
       "orig_glyphs": 3855,
       "total_glyphs": 5371,
-      "woff2_kb": 137.9
+      "woff2_kb": 154.1
     },
     {
       "file": "Changa__VF.ttf",
@@ -718,13 +718,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 583.7,
+      "patch_ms": 820.6,
       "errors": [],
       "family": "Afaf Changa",
       "subfamily": "Regular",
       "orig_glyphs": 324,
       "total_glyphs": 1868,
-      "woff2_kb": 47.0
+      "woff2_kb": 49.2
     },
     {
       "file": "Changa__variable.ttf",
@@ -732,13 +732,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 550.7,
+      "patch_ms": 839.8,
       "errors": [],
       "family": "Afaf Changa",
       "subfamily": "Regular",
       "orig_glyphs": 324,
       "total_glyphs": 1868,
-      "woff2_kb": 47.2
+      "woff2_kb": 49.2
     },
     {
       "file": "Changa__w400_full.ttf",
@@ -746,13 +746,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 526.2,
+      "patch_ms": 1139.1,
       "errors": [],
       "family": "Afaf Changa",
       "subfamily": "Regular",
       "orig_glyphs": 764,
       "total_glyphs": 2312,
-      "woff2_kb": 49.9
+      "woff2_kb": 54.5
     },
     {
       "file": "Changa__w700_full.ttf",
@@ -760,13 +760,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 530.8,
+      "patch_ms": 893.7,
       "errors": [],
       "family": "Afaf Changa",
       "subfamily": "Bold",
       "orig_glyphs": 767,
       "total_glyphs": 2315,
-      "woff2_kb": 50.6
+      "woff2_kb": 55.3
     },
     {
       "file": "El_Messiri__VF.ttf",
@@ -774,13 +774,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 477.0,
+      "patch_ms": 602.5,
       "errors": [],
       "family": "Afaf El Messiri",
       "subfamily": "Regular",
       "orig_glyphs": 309,
       "total_glyphs": 1857,
-      "woff2_kb": 45.6
+      "woff2_kb": 48.0
     },
     {
       "file": "El_Messiri__variable.ttf",
@@ -788,13 +788,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 461.3,
+      "patch_ms": 596.3,
       "errors": [],
       "family": "Afaf El Messiri",
       "subfamily": "Regular",
       "orig_glyphs": 309,
       "total_glyphs": 1857,
-      "woff2_kb": 45.9
+      "woff2_kb": 47.9
     },
     {
       "file": "El_Messiri__w400_full.ttf",
@@ -802,13 +802,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 573.4,
+      "patch_ms": 767.7,
       "errors": [],
       "family": "Afaf El Messiri",
       "subfamily": "Regular",
       "orig_glyphs": 633,
       "total_glyphs": 2181,
-      "woff2_kb": 56.3
+      "woff2_kb": 60.8
     },
     {
       "file": "El_Messiri__w700_full.ttf",
@@ -816,13 +816,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 753.2,
+      "patch_ms": 795.8,
       "errors": [],
       "family": "Afaf El Messiri",
       "subfamily": "Bold",
       "orig_glyphs": 633,
       "total_glyphs": 2181,
-      "woff2_kb": 56.7
+      "woff2_kb": 61.4
     },
     {
       "file": "Estedad__VF.ttf",
@@ -830,13 +830,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 892.0,
+      "patch_ms": 1214.6,
       "errors": [],
       "family": "Afaf Estedad",
       "subfamily": "Regular",
       "orig_glyphs": 774,
       "total_glyphs": 2306,
-      "woff2_kb": 80.3
+      "woff2_kb": 85.5
     },
     {
       "file": "Estedad__variable.ttf",
@@ -844,13 +844,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 775.8,
+      "patch_ms": 1450.2,
       "errors": [],
       "family": "Afaf Estedad",
       "subfamily": "Regular",
       "orig_glyphs": 774,
       "total_glyphs": 2306,
-      "woff2_kb": 80.7
+      "woff2_kb": 85.4
     },
     {
       "file": "Estedad__w400_full.ttf",
@@ -858,13 +858,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1100.9,
+      "patch_ms": 1759.0,
       "errors": [],
       "family": "Afaf Estedad",
       "subfamily": "Regular",
       "orig_glyphs": 1790,
       "total_glyphs": 3322,
-      "woff2_kb": 77.5
+      "woff2_kb": 92.5
     },
     {
       "file": "Estedad__w700_full.ttf",
@@ -872,13 +872,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1043.4,
+      "patch_ms": 1717.8,
       "errors": [],
       "family": "Afaf Estedad",
       "subfamily": "Bold",
       "orig_glyphs": 1792,
       "total_glyphs": 3328,
-      "woff2_kb": 78.6
+      "woff2_kb": 95.0
     },
     {
       "file": "Firjar__VF.ttf",
@@ -886,13 +886,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 624.4,
+      "patch_ms": 1001.1,
       "errors": [],
       "family": "Afaf Firjar Condensed Thin",
       "subfamily": "Regular",
       "orig_glyphs": 318,
       "total_glyphs": 1866,
-      "woff2_kb": 41.7
+      "woff2_kb": 43.6
     },
     {
       "file": "Firjar__variable.ttf",
@@ -900,13 +900,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 456.6,
+      "patch_ms": 656.4,
       "errors": [],
       "family": "Afaf Firjar Condensed Thin",
       "subfamily": "Regular",
       "orig_glyphs": 318,
       "total_glyphs": 1866,
-      "woff2_kb": 41.7
+      "woff2_kb": 43.9
     },
     {
       "file": "Firjar__w400_full.ttf",
@@ -914,13 +914,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 430.4,
+      "patch_ms": 719.5,
       "errors": [],
       "family": "Afaf Firjar",
       "subfamily": "Regular",
       "orig_glyphs": 641,
       "total_glyphs": 2185,
-      "woff2_kb": 48.7
+      "woff2_kb": 51.2
     },
     {
       "file": "Firjar__w700_full.ttf",
@@ -928,13 +928,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 521.6,
+      "patch_ms": 768.5,
       "errors": [],
       "family": "Afaf Firjar",
       "subfamily": "Bold",
       "orig_glyphs": 641,
       "total_glyphs": 2185,
-      "woff2_kb": 47.7
+      "woff2_kb": 51.6
     },
     {
       "file": "Fustat__VF.ttf",
@@ -942,13 +942,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 582.0,
+      "patch_ms": 701.1,
       "errors": [],
       "family": "Afaf Fustat",
       "subfamily": "Regular",
       "orig_glyphs": 445,
       "total_glyphs": 1977,
-      "woff2_kb": 56.1
+      "woff2_kb": 59.1
     },
     {
       "file": "Fustat__variable.ttf",
@@ -956,13 +956,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 613.3,
+      "patch_ms": 666.6,
       "errors": [],
       "family": "Afaf Fustat",
       "subfamily": "Regular",
       "orig_glyphs": 445,
       "total_glyphs": 1977,
-      "woff2_kb": 56.2
+      "woff2_kb": 58.9
     },
     {
       "file": "Fustat__w400_full.ttf",
@@ -970,13 +970,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 710.2,
+      "patch_ms": 1317.4,
       "errors": [],
       "family": "Afaf Fustat",
       "subfamily": "Regular",
       "orig_glyphs": 877,
       "total_glyphs": 2417,
-      "woff2_kb": 55.1
+      "woff2_kb": 60.3
     },
     {
       "file": "Fustat__w700_full.ttf",
@@ -984,13 +984,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 581.7,
+      "patch_ms": 1359.5,
       "errors": [],
       "family": "Afaf Fustat",
       "subfamily": "Bold",
       "orig_glyphs": 877,
       "total_glyphs": 2417,
-      "woff2_kb": 56.5
+      "woff2_kb": 61.0
     },
     {
       "file": "Google_Sans__VF.ttf",
@@ -998,13 +998,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 787.7,
+      "patch_ms": 1503.9,
       "errors": [],
       "family": "Afaf Google Sans",
       "subfamily": "Regular",
       "orig_glyphs": 780,
       "total_glyphs": 2320,
-      "woff2_kb": 97.8
+      "woff2_kb": 101.5
     },
     {
       "file": "Google_Sans__variable.ttf",
@@ -1012,13 +1012,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 883.8,
+      "patch_ms": 1739.8,
       "errors": [],
       "family": "Afaf Google Sans",
       "subfamily": "Regular",
       "orig_glyphs": 780,
       "total_glyphs": 2320,
-      "woff2_kb": 97.3
+      "woff2_kb": 101.6
     },
     {
       "file": "Google_Sans__w400_full.ttf",
@@ -1026,13 +1026,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 7317.0,
+      "patch_ms": 11977.0,
       "errors": [],
       "family": "Afaf Google Sans",
       "subfamily": "Regular",
       "orig_glyphs": 7411,
       "total_glyphs": 8955,
-      "woff2_kb": 528.1
+      "woff2_kb": 553.2
     },
     {
       "file": "Google_Sans__w700_full.ttf",
@@ -1040,13 +1040,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 7188.1,
+      "patch_ms": 11358.5,
       "errors": [],
       "family": "Afaf Google Sans",
       "subfamily": "Bold",
       "orig_glyphs": 7411,
       "total_glyphs": 8955,
-      "woff2_kb": 558.4
+      "woff2_kb": 583.5
     },
     {
       "file": "Gulzar__w400_full.ttf",
@@ -1054,13 +1054,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 4502.7,
+      "patch_ms": 5985.2,
       "errors": [],
       "family": "Afaf Gulzar",
       "subfamily": "Regular",
       "orig_glyphs": 1141,
       "total_glyphs": 2689,
-      "woff2_kb": 252.4
+      "woff2_kb": 261.9
     },
     {
       "file": "Handjet__VF.ttf",
@@ -1068,13 +1068,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 600.9,
+      "patch_ms": 759.8,
       "errors": [],
       "family": "Afaf Handjet",
       "subfamily": "Regular",
       "orig_glyphs": 366,
       "total_glyphs": 1914,
-      "woff2_kb": 33.9
+      "woff2_kb": 36.4
     },
     {
       "file": "Handjet__variable.ttf",
@@ -1082,13 +1082,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 504.6,
+      "patch_ms": 900.8,
       "errors": [],
       "family": "Afaf Handjet",
       "subfamily": "Regular",
       "orig_glyphs": 366,
       "total_glyphs": 1914,
-      "woff2_kb": 33.9
+      "woff2_kb": 36.6
     },
     {
       "file": "Handjet__w400_full.ttf",
@@ -1096,13 +1096,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1262.7,
+      "patch_ms": 1739.6,
       "errors": [],
       "family": "Afaf Handjet",
       "subfamily": "Regular",
       "orig_glyphs": 1511,
       "total_glyphs": 3055,
-      "woff2_kb": 62.0
+      "woff2_kb": 71.6
     },
     {
       "file": "Handjet__w700_full.ttf",
@@ -1110,13 +1110,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1245.0,
+      "patch_ms": 2252.4,
       "errors": [],
       "family": "Afaf Handjet",
       "subfamily": "Bold",
       "orig_glyphs": 1511,
       "total_glyphs": 3055,
-      "woff2_kb": 62.3
+      "woff2_kb": 72.2
     },
     {
       "file": "Harmattan__w400_full.ttf",
@@ -1124,13 +1124,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 2553.3,
+      "patch_ms": 3209.4,
       "errors": [],
       "family": "Afaf Harmattan",
       "subfamily": "Regular",
       "orig_glyphs": 1732,
       "total_glyphs": 3280,
-      "woff2_kb": 176.3
+      "woff2_kb": 185.8
     },
     {
       "file": "Harmattan__w700_full.ttf",
@@ -1138,13 +1138,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 2354.7,
+      "patch_ms": 3056.5,
       "errors": [],
       "family": "Afaf Harmattan",
       "subfamily": "Bold",
       "orig_glyphs": 1732,
       "total_glyphs": 3280,
-      "woff2_kb": 172.6
+      "woff2_kb": 183.5
     },
     {
       "file": "IBMPlexSansArabic_Medium__local.ttf",
@@ -1152,13 +1152,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1380.7,
+      "patch_ms": 2083.9,
       "errors": [],
       "family": "Afaf IBM Plex Sans Arabic",
       "subfamily": "Medium",
       "orig_glyphs": 1706,
       "total_glyphs": 3254,
-      "woff2_kb": 101.6
+      "woff2_kb": 111.5
     },
     {
       "file": "IBMPlexSansArabic_Regular__local.ttf",
@@ -1166,13 +1166,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1215.6,
+      "patch_ms": 1746.1,
       "errors": [],
       "family": "Afaf IBM Plex Sans Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1706,
       "total_glyphs": 3254,
-      "woff2_kb": 98.2
+      "woff2_kb": 107.7
     },
     {
       "file": "IBMPlexSansArabic_SemiBold__local.ttf",
@@ -1180,13 +1180,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1275.5,
+      "patch_ms": 1928.4,
       "errors": [],
       "family": "Afaf IBM Plex Sans Arabic",
       "subfamily": "SemiBold",
       "orig_glyphs": 1706,
       "total_glyphs": 3254,
-      "woff2_kb": 102.4
+      "woff2_kb": 112.1
     },
     {
       "file": "IBM_Plex_Sans_Arabic__w400_full.ttf",
@@ -1194,13 +1194,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1140.7,
+      "patch_ms": 2227.4,
       "errors": [],
       "family": "Afaf IBM Plex Sans Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1669,
       "total_glyphs": 3217,
-      "woff2_kb": 94.2
+      "woff2_kb": 104.1
     },
     {
       "file": "IBM_Plex_Sans_Arabic__w700_full.ttf",
@@ -1208,13 +1208,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1145.1,
+      "patch_ms": 1947.8,
       "errors": [],
       "family": "Afaf IBM Plex Sans Arabic",
       "subfamily": "Bold",
       "orig_glyphs": 1664,
       "total_glyphs": 3212,
-      "woff2_kb": 95.7
+      "woff2_kb": 105.6
     },
     {
       "file": "Jomhuria__w400_full.ttf",
@@ -1222,13 +1222,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1200.1,
+      "patch_ms": 1816.4,
       "errors": [],
       "family": "Afaf Jomhuria",
       "subfamily": "Regular",
       "orig_glyphs": 1959,
       "total_glyphs": 3507,
-      "woff2_kb": 92.3
+      "woff2_kb": 104.1
     },
     {
       "file": "Katibeh__w400_full.ttf",
@@ -1236,13 +1236,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 892.6,
+      "patch_ms": 1373.6,
       "errors": [],
       "family": "Afaf Katibeh",
       "subfamily": "Regular",
       "orig_glyphs": 1174,
       "total_glyphs": 2722,
-      "woff2_kb": 85.9
+      "woff2_kb": 92.6
     },
     {
       "file": "Kitab_Regular__local.ttf",
@@ -1250,13 +1250,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 865.4,
+      "patch_ms": 1330.9,
       "errors": [],
       "family": "Afaf Kitab",
       "subfamily": "Regular",
       "orig_glyphs": 1448,
       "total_glyphs": 2996,
-      "woff2_kb": 127.4
+      "woff2_kb": 137.1
     },
     {
       "file": "Kufam__VF.ttf",
@@ -1264,13 +1264,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 820.4,
+      "patch_ms": 1073.9,
       "errors": [],
       "family": "Afaf Kufam",
       "subfamily": "Regular",
       "orig_glyphs": 942,
       "total_glyphs": 2482,
-      "woff2_kb": 80.0
+      "woff2_kb": 86.6
     },
     {
       "file": "Kufam__variable.ttf",
@@ -1278,13 +1278,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 713.7,
+      "patch_ms": 968.0,
       "errors": [],
       "family": "Afaf Kufam",
       "subfamily": "Regular",
       "orig_glyphs": 942,
       "total_glyphs": 2482,
-      "woff2_kb": 69.7
+      "woff2_kb": 75.8
     },
     {
       "file": "Kufam__w400_full.ttf",
@@ -1292,13 +1292,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1117.2,
+      "patch_ms": 1497.3,
       "errors": [],
       "family": "Afaf Kufam",
       "subfamily": "Regular",
       "orig_glyphs": 1810,
       "total_glyphs": 3354,
-      "woff2_kb": 95.5
+      "woff2_kb": 106.4
     },
     {
       "file": "Kufam__w700_full.ttf",
@@ -1306,13 +1306,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1050.6,
+      "patch_ms": 1774.2,
       "errors": [],
       "family": "Afaf Kufam",
       "subfamily": "Bold",
       "orig_glyphs": 1810,
       "total_glyphs": 3354,
-      "woff2_kb": 99.0
+      "woff2_kb": 109.5
     },
     {
       "file": "Lalezar__w400_full.ttf",
@@ -1320,13 +1320,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 951.0,
+      "patch_ms": 1572.6,
       "errors": [],
       "family": "Afaf Lalezar",
       "subfamily": "Regular",
       "orig_glyphs": 1126,
       "total_glyphs": 2674,
-      "woff2_kb": 101.3
+      "woff2_kb": 108.4
     },
     {
       "file": "Lateef__w400_full.ttf",
@@ -1334,13 +1334,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 983.9,
+      "patch_ms": 1599.3,
       "errors": [],
       "family": "Afaf Lateef",
       "subfamily": "Regular",
       "orig_glyphs": 1809,
       "total_glyphs": 3357,
-      "woff2_kb": 108.0
+      "woff2_kb": 118.7
     },
     {
       "file": "Lateef__w700_full.ttf",
@@ -1348,13 +1348,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 983.7,
+      "patch_ms": 1538.4,
       "errors": [],
       "family": "Afaf Lateef",
       "subfamily": "Bold",
       "orig_glyphs": 1809,
       "total_glyphs": 3357,
-      "woff2_kb": 114.5
+      "woff2_kb": 124.7
     },
     {
       "file": "Lemonada__VF.ttf",
@@ -1362,13 +1362,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 556.5,
+      "patch_ms": 649.0,
       "errors": [],
       "family": "Afaf Lemonada",
       "subfamily": "Regular",
       "orig_glyphs": 291,
       "total_glyphs": 1835,
-      "woff2_kb": 58.1
+      "woff2_kb": 60.2
     },
     {
       "file": "Lemonada__variable.ttf",
@@ -1376,13 +1376,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 549.8,
+      "patch_ms": 716.4,
       "errors": [],
       "family": "Afaf Lemonada",
       "subfamily": "Regular",
       "orig_glyphs": 291,
       "total_glyphs": 1835,
-      "woff2_kb": 58.4
+      "woff2_kb": 60.2
     },
     {
       "file": "Lemonada__w400_full.ttf",
@@ -1390,13 +1390,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 610.4,
+      "patch_ms": 913.1,
       "errors": [],
       "family": "Afaf Lemonada",
       "subfamily": "Regular",
       "orig_glyphs": 818,
       "total_glyphs": 2362,
-      "woff2_kb": 59.8
+      "woff2_kb": 64.9
     },
     {
       "file": "Lemonada__w700_full.ttf",
@@ -1404,13 +1404,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 634.6,
+      "patch_ms": 873.9,
       "errors": [],
       "family": "Afaf Lemonada",
       "subfamily": "Bold",
       "orig_glyphs": 818,
       "total_glyphs": 2362,
-      "woff2_kb": 58.5
+      "woff2_kb": 63.6
     },
     {
       "file": "Mada__VF.ttf",
@@ -1418,13 +1418,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 444.2,
+      "patch_ms": 639.2,
       "errors": [],
       "family": "Afaf Mada",
       "subfamily": "Regular",
       "orig_glyphs": 375,
       "total_glyphs": 1907,
-      "woff2_kb": 49.8
+      "woff2_kb": 51.8
     },
     {
       "file": "Mada__variable.ttf",
@@ -1432,13 +1432,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 493.5,
+      "patch_ms": 722.5,
       "errors": [],
       "family": "Afaf Mada",
       "subfamily": "Regular",
       "orig_glyphs": 375,
       "total_glyphs": 1907,
-      "woff2_kb": 50.0
+      "woff2_kb": 52.0
     },
     {
       "file": "Mada__w400_full.ttf",
@@ -1446,13 +1446,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 628.0,
+      "patch_ms": 984.2,
       "errors": [],
       "family": "Afaf Mada",
       "subfamily": "Regular",
       "orig_glyphs": 983,
       "total_glyphs": 2527,
-      "woff2_kb": 56.6
+      "woff2_kb": 62.4
     },
     {
       "file": "Mada__w700_full.ttf",
@@ -1460,13 +1460,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 628.2,
+      "patch_ms": 878.3,
       "errors": [],
       "family": "Afaf Mada",
       "subfamily": "Bold",
       "orig_glyphs": 983,
       "total_glyphs": 2527,
-      "woff2_kb": 57.1
+      "woff2_kb": 63.0
     },
     {
       "file": "Marhey__VF.ttf",
@@ -1474,13 +1474,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 584.5,
+      "patch_ms": 696.9,
       "errors": [],
       "family": "Afaf Marhey Light",
       "subfamily": "Regular",
       "orig_glyphs": 352,
       "total_glyphs": 1900,
-      "woff2_kb": 50.5
+      "woff2_kb": 52.9
     },
     {
       "file": "Marhey__variable.ttf",
@@ -1488,13 +1488,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 525.4,
+      "patch_ms": 707.8,
       "errors": [],
       "family": "Afaf Marhey Light",
       "subfamily": "Regular",
       "orig_glyphs": 352,
       "total_glyphs": 1900,
-      "woff2_kb": 50.4
+      "woff2_kb": 53.1
     },
     {
       "file": "Marhey__w400_full.ttf",
@@ -1502,13 +1502,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 593.9,
+      "patch_ms": 1113.3,
       "errors": [],
       "family": "Afaf Marhey",
       "subfamily": "Regular",
       "orig_glyphs": 753,
       "total_glyphs": 2301,
-      "woff2_kb": 61.6
+      "woff2_kb": 66.0
     },
     {
       "file": "Marhey__w700_full.ttf",
@@ -1516,13 +1516,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 629.9,
+      "patch_ms": 1111.7,
       "errors": [],
       "family": "Afaf Marhey",
       "subfamily": "Bold",
       "orig_glyphs": 753,
       "total_glyphs": 2301,
-      "woff2_kb": 59.0
+      "woff2_kb": 64.4
     },
     {
       "file": "Markazi_Text__VF.ttf",
@@ -1530,13 +1530,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 661.4,
+      "patch_ms": 1200.6,
       "errors": [],
       "family": "Afaf Markazi Text",
       "subfamily": "Regular",
       "orig_glyphs": 461,
       "total_glyphs": 2005,
-      "woff2_kb": 66.3
+      "woff2_kb": 69.2
     },
     {
       "file": "Markazi_Text__variable.ttf",
@@ -1544,13 +1544,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 623.6,
+      "patch_ms": 1167.1,
       "errors": [],
       "family": "Afaf Markazi Text",
       "subfamily": "Regular",
       "orig_glyphs": 461,
       "total_glyphs": 2005,
-      "woff2_kb": 66.2
+      "woff2_kb": 68.9
     },
     {
       "file": "Markazi_Text__w400_full.ttf",
@@ -1558,13 +1558,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 837.6,
+      "patch_ms": 1474.1,
       "errors": [],
       "family": "Afaf Markazi Text",
       "subfamily": "Regular",
       "orig_glyphs": 1216,
       "total_glyphs": 2764,
-      "woff2_kb": 76.7
+      "woff2_kb": 86.0
     },
     {
       "file": "Markazi_Text__w700_full.ttf",
@@ -1572,13 +1572,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 856.7,
+      "patch_ms": 1336.0,
       "errors": [],
       "family": "Afaf Markazi Text",
       "subfamily": "Bold",
       "orig_glyphs": 1216,
       "total_glyphs": 2764,
-      "woff2_kb": 76.9
+      "woff2_kb": 83.9
     },
     {
       "file": "Mirza__w400_full.ttf",
@@ -1586,13 +1586,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 808.2,
+      "patch_ms": 1247.2,
       "errors": [],
       "family": "Afaf Mirza",
       "subfamily": "Regular",
       "orig_glyphs": 1137,
       "total_glyphs": 2685,
-      "woff2_kb": 86.4
+      "woff2_kb": 92.7
     },
     {
       "file": "Mirza__w700_full.ttf",
@@ -1600,13 +1600,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 829.7,
+      "patch_ms": 1302.5,
       "errors": [],
       "family": "Afaf Mirza",
       "subfamily": "Bold",
       "orig_glyphs": 1137,
       "total_glyphs": 2685,
-      "woff2_kb": 86.4
+      "woff2_kb": 93.1
     },
     {
       "file": "Noto_Kufi_Arabic__VF.ttf",
@@ -1614,13 +1614,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 1450.4,
+      "patch_ms": 1948.9,
       "errors": [],
       "family": "Afaf Noto Kufi Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1336,
       "total_glyphs": 2872,
-      "woff2_kb": 147.0
+      "woff2_kb": 154.5
     },
     {
       "file": "Noto_Kufi_Arabic__variable.ttf",
@@ -1628,13 +1628,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 1352.1,
+      "patch_ms": 1968.0,
       "errors": [],
       "family": "Afaf Noto Kufi Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1336,
       "total_glyphs": 2872,
-      "woff2_kb": 147.2
+      "woff2_kb": 154.1
     },
     {
       "file": "Noto_Kufi_Arabic__w400_full.ttf",
@@ -1642,13 +1642,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 908.1,
+      "patch_ms": 1683.0,
       "errors": [],
       "family": "Afaf Noto Kufi Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1704,
       "total_glyphs": 3244,
-      "woff2_kb": 86.1
+      "woff2_kb": 95.6
     },
     {
       "file": "Noto_Kufi_Arabic__w700_full.ttf",
@@ -1656,13 +1656,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 894.6,
+      "patch_ms": 1791.2,
       "errors": [],
       "family": "Afaf Noto Kufi Arabic",
       "subfamily": "Bold",
       "orig_glyphs": 1704,
       "total_glyphs": 3240,
-      "woff2_kb": 86.2
+      "woff2_kb": 95.6
     },
     {
       "file": "Noto_Naskh_Arabic__VF.ttf",
@@ -1670,13 +1670,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 1166.2,
+      "patch_ms": 1622.7,
       "errors": [],
       "family": "Afaf Noto Naskh Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1348,
       "total_glyphs": 2888,
-      "woff2_kb": 118.3
+      "woff2_kb": 125.1
     },
     {
       "file": "Noto_Naskh_Arabic__variable.ttf",
@@ -1684,13 +1684,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 1089.4,
+      "patch_ms": 1664.8,
       "errors": [],
       "family": "Afaf Noto Naskh Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1348,
       "total_glyphs": 2888,
-      "woff2_kb": 118.3
+      "woff2_kb": 125.0
     },
     {
       "file": "Noto_Naskh_Arabic__w400_full.ttf",
@@ -1698,13 +1698,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 946.3,
+      "patch_ms": 1312.4,
       "errors": [],
       "family": "Afaf Noto Naskh Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1712,
       "total_glyphs": 3252,
-      "woff2_kb": 95.9
+      "woff2_kb": 104.8
     },
     {
       "file": "Noto_Naskh_Arabic__w700_full.ttf",
@@ -1712,13 +1712,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 918.4,
+      "patch_ms": 1232.3,
       "errors": [],
       "family": "Afaf Noto Naskh Arabic",
       "subfamily": "Bold",
       "orig_glyphs": 1712,
       "total_glyphs": 3252,
-      "woff2_kb": 96.9
+      "woff2_kb": 105.4
     },
     {
       "file": "Noto_Nastaliq_Urdu__VF.ttf",
@@ -1726,13 +1726,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 3267.0,
+      "patch_ms": 4483.7,
       "errors": [],
       "family": "Afaf Noto Nastaliq Urdu",
       "subfamily": "Regular",
       "orig_glyphs": 1338,
       "total_glyphs": 2882,
-      "woff2_kb": 261.2
+      "woff2_kb": 267.3
     },
     {
       "file": "Noto_Nastaliq_Urdu__variable.ttf",
@@ -1740,13 +1740,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 3245.1,
+      "patch_ms": 4524.9,
       "errors": [],
       "family": "Afaf Noto Nastaliq Urdu",
       "subfamily": "Regular",
       "orig_glyphs": 1338,
       "total_glyphs": 2882,
-      "woff2_kb": 259.9
+      "woff2_kb": 266.7
     },
     {
       "file": "Noto_Nastaliq_Urdu__w400_full.ttf",
@@ -1754,13 +1754,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 2816.6,
+      "patch_ms": 3834.0,
       "errors": [],
       "family": "Afaf Noto Nastaliq Urdu",
       "subfamily": "Regular",
       "orig_glyphs": 1696,
       "total_glyphs": 3244,
-      "woff2_kb": 200.5
+      "woff2_kb": 207.8
     },
     {
       "file": "Noto_Nastaliq_Urdu__w700_full.ttf",
@@ -1768,13 +1768,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 3156.0,
+      "patch_ms": 4293.3,
       "errors": [],
       "family": "Afaf Noto Nastaliq Urdu",
       "subfamily": "Bold",
       "orig_glyphs": 1696,
       "total_glyphs": 3244,
-      "woff2_kb": 197.8
+      "woff2_kb": 207.5
     },
     {
       "file": "Noto_Sans_Arabic__VF.ttf",
@@ -1782,13 +1782,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 2175.2,
+      "patch_ms": 3324.9,
       "errors": [],
       "family": "Afaf Noto Sans Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1340,
       "total_glyphs": 2876,
-      "woff2_kb": 189.8
+      "woff2_kb": 195.7
     },
     {
       "file": "Noto_Sans_Arabic__variable.ttf",
@@ -1796,13 +1796,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 2225.5,
+      "patch_ms": 2618.5,
       "errors": [],
       "family": "Afaf Noto Sans Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1340,
       "total_glyphs": 2876,
-      "woff2_kb": 190.0
+      "woff2_kb": 196.0
     },
     {
       "file": "Noto_Sans_Arabic__w400_full.ttf",
@@ -1810,13 +1810,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 878.7,
+      "patch_ms": 1302.7,
       "errors": [],
       "family": "Afaf Noto Sans Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1708,
       "total_glyphs": 3248,
-      "woff2_kb": 91.2
+      "woff2_kb": 100.6
     },
     {
       "file": "Noto_Sans_Arabic__w700_full.ttf",
@@ -1824,13 +1824,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 749.9,
+      "patch_ms": 1240.8,
       "errors": [],
       "family": "Afaf Noto Sans Arabic",
       "subfamily": "Bold",
       "orig_glyphs": 1708,
       "total_glyphs": 3248,
-      "woff2_kb": 94.0
+      "woff2_kb": 101.3
     },
     {
       "file": "Oi__w400_full.ttf",
@@ -1838,13 +1838,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1892.3,
+      "patch_ms": 3090.5,
       "errors": [],
       "family": "Afaf Oi",
       "subfamily": "Regular",
       "orig_glyphs": 1835,
       "total_glyphs": 3375,
-      "woff2_kb": 163.6
+      "woff2_kb": 176.6
     },
     {
       "file": "Parastoo__VF.ttf",
@@ -1852,13 +1852,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 479.6,
+      "patch_ms": 521.3,
       "errors": [],
       "family": "Afaf Parastoo",
       "subfamily": "Regular",
       "orig_glyphs": 266,
       "total_glyphs": 1814,
-      "woff2_kb": 46.5
+      "woff2_kb": 48.4
     },
     {
       "file": "Parastoo__variable.ttf",
@@ -1866,13 +1866,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 481.4,
+      "patch_ms": 461.8,
       "errors": [],
       "family": "Afaf Parastoo",
       "subfamily": "Regular",
       "orig_glyphs": 266,
       "total_glyphs": 1814,
-      "woff2_kb": 46.2
+      "woff2_kb": 49.0
     },
     {
       "file": "Parastoo__w400_full.ttf",
@@ -1880,13 +1880,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 768.5,
+      "patch_ms": 1306.2,
       "errors": [],
       "family": "Afaf Parastoo",
       "subfamily": "Regular",
       "orig_glyphs": 862,
       "total_glyphs": 2410,
-      "woff2_kb": 69.9
+      "woff2_kb": 75.4
     },
     {
       "file": "Parastoo__w700_full.ttf",
@@ -1894,13 +1894,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 728.8,
+      "patch_ms": 1551.6,
       "errors": [],
       "family": "Afaf Parastoo",
       "subfamily": "Bold",
       "orig_glyphs": 862,
       "total_glyphs": 2410,
-      "woff2_kb": 70.4
+      "woff2_kb": 75.5
     },
     {
       "file": "Playpen_Sans_Arabic__VF.ttf",
@@ -1908,13 +1908,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 906.8,
+      "patch_ms": 1251.0,
       "errors": [],
       "family": "Afaf Playpen Sans Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 572,
       "total_glyphs": 2120,
-      "woff2_kb": 119.6
+      "woff2_kb": 123.3
     },
     {
       "file": "Playpen_Sans_Arabic__variable_10.ttf",
@@ -1922,13 +1922,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 893.4,
+      "patch_ms": 1449.0,
       "errors": [],
       "family": "Afaf Playpen Sans Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 572,
       "total_glyphs": 2120,
-      "woff2_kb": 119.4
+      "woff2_kb": 123.5
     },
     {
       "file": "Playpen_Sans_Arabic__w400_full.ttf",
@@ -1936,13 +1936,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1219.2,
+      "patch_ms": 1871.3,
       "errors": [],
       "family": "Afaf Playpen Sans Arabic",
       "subfamily": "Regular",
       "orig_glyphs": 1539,
       "total_glyphs": 3087,
-      "woff2_kb": 165.7
+      "woff2_kb": 174.7
     },
     {
       "file": "Playpen_Sans_Arabic__w700_full.ttf",
@@ -1950,13 +1950,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1095.5,
+      "patch_ms": 1602.6,
       "errors": [],
       "family": "Afaf Playpen Sans Arabic",
       "subfamily": "Bold",
       "orig_glyphs": 1541,
       "total_glyphs": 3089,
-      "woff2_kb": 168.5
+      "woff2_kb": 179.6
     },
     {
       "file": "Qahiri__w400_full.ttf",
@@ -1964,13 +1964,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 323.0,
+      "patch_ms": 426.2,
       "errors": [],
       "family": "Afaf Qahiri",
       "subfamily": "Regular",
       "orig_glyphs": 330,
       "total_glyphs": 1874,
-      "woff2_kb": 32.0
+      "woff2_kb": 34.3
     },
     {
       "file": "Rakkas__w400_full.ttf",
@@ -1978,13 +1978,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 707.9,
+      "patch_ms": 982.7,
       "errors": [],
       "family": "Afaf Rakkas",
       "subfamily": "Regular",
       "orig_glyphs": 853,
       "total_glyphs": 2401,
-      "woff2_kb": 72.7
+      "woff2_kb": 78.0
     },
     {
       "file": "Readex_Pro__VF.ttf",
@@ -1992,13 +1992,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 439.9,
+      "patch_ms": 580.3,
       "errors": [],
       "family": "Afaf Readex Pro",
       "subfamily": "Regular",
       "orig_glyphs": 228,
       "total_glyphs": 1776,
-      "woff2_kb": 46.7
+      "woff2_kb": 48.4
     },
     {
       "file": "Readex_Pro__variable.ttf",
@@ -2006,13 +2006,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 439.0,
+      "patch_ms": 556.8,
       "errors": [],
       "family": "Afaf Readex Pro",
       "subfamily": "Regular",
       "orig_glyphs": 228,
       "total_glyphs": 1776,
-      "woff2_kb": 46.8
+      "woff2_kb": 48.3
     },
     {
       "file": "Readex_Pro__w400_full.ttf",
@@ -2020,13 +2020,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 635.2,
+      "patch_ms": 841.4,
       "errors": [],
       "family": "Afaf Readex Pro",
       "subfamily": "Regular",
       "orig_glyphs": 981,
       "total_glyphs": 2529,
-      "woff2_kb": 59.3
+      "woff2_kb": 65.1
     },
     {
       "file": "Readex_Pro__w700_full.ttf",
@@ -2034,13 +2034,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 629.0,
+      "patch_ms": 963.4,
       "errors": [],
       "family": "Afaf Readex Pro",
       "subfamily": "Bold",
       "orig_glyphs": 981,
       "total_glyphs": 2529,
-      "woff2_kb": 61.4
+      "woff2_kb": 67.2
     },
     {
       "file": "Reem_Kufi_Fun__VF.ttf",
@@ -2048,13 +2048,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 399.9,
+      "patch_ms": 539.5,
       "errors": [],
       "family": "Afaf Reem Kufi Fun",
       "subfamily": "Regular",
       "orig_glyphs": 229,
       "total_glyphs": 1761,
-      "woff2_kb": 36.3
+      "woff2_kb": 38.6
     },
     {
       "file": "Reem_Kufi_Fun__variable.ttf",
@@ -2062,13 +2062,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 430.6,
+      "patch_ms": 480.2,
       "errors": [],
       "family": "Afaf Reem Kufi Fun",
       "subfamily": "Regular",
       "orig_glyphs": 229,
       "total_glyphs": 1761,
-      "woff2_kb": 36.5
+      "woff2_kb": 38.5
     },
     {
       "file": "Reem_Kufi_Fun__w400_full.ttf",
@@ -2076,13 +2076,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 794.1,
+      "patch_ms": 1364.9,
       "errors": [],
       "family": "Afaf Reem Kufi Fun",
       "subfamily": "Regular",
       "orig_glyphs": 1423,
       "total_glyphs": 2971,
-      "woff2_kb": 62.7
+      "woff2_kb": 73.6
     },
     {
       "file": "Reem_Kufi_Fun__w700_full.ttf",
@@ -2090,13 +2090,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 907.6,
+      "patch_ms": 1688.4,
       "errors": [],
       "family": "Afaf Reem Kufi Fun",
       "subfamily": "Bold",
       "orig_glyphs": 1423,
       "total_glyphs": 2971,
-      "woff2_kb": 62.1
+      "woff2_kb": 72.5
     },
     {
       "file": "Reem_Kufi_Ink__w400_full.ttf",
@@ -2104,13 +2104,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1089.4,
+      "patch_ms": 1820.8,
       "errors": [],
       "family": "Afaf Reem Kufi Ink",
       "subfamily": "Regular",
       "orig_glyphs": 1004,
       "total_glyphs": 2548,
-      "woff2_kb": 82.3
+      "woff2_kb": 88.1
     },
     {
       "file": "Reem_Kufi__VF.ttf",
@@ -2118,13 +2118,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 442.4,
+      "patch_ms": 873.9,
       "errors": [],
       "family": "Afaf Reem Kufi",
       "subfamily": "Regular",
       "orig_glyphs": 216,
       "total_glyphs": 1752,
-      "woff2_kb": 36.2
+      "woff2_kb": 37.7
     },
     {
       "file": "Reem_Kufi__variable.ttf",
@@ -2132,13 +2132,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 474.2,
+      "patch_ms": 765.2,
       "errors": [],
       "family": "Afaf Reem Kufi",
       "subfamily": "Regular",
       "orig_glyphs": 216,
       "total_glyphs": 1752,
-      "woff2_kb": 36.0
+      "woff2_kb": 37.4
     },
     {
       "file": "Reem_Kufi__w400_full.ttf",
@@ -2146,13 +2146,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 689.0,
+      "patch_ms": 1276.5,
       "errors": [],
       "family": "Afaf Reem Kufi",
       "subfamily": "Regular",
       "orig_glyphs": 785,
       "total_glyphs": 2329,
-      "woff2_kb": 54.5
+      "woff2_kb": 59.0
     },
     {
       "file": "Reem_Kufi__w700_full.ttf",
@@ -2160,13 +2160,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 643.2,
+      "patch_ms": 983.0,
       "errors": [],
       "family": "Afaf Reem Kufi",
       "subfamily": "Bold",
       "orig_glyphs": 785,
       "total_glyphs": 2329,
-      "woff2_kb": 54.0
+      "woff2_kb": 58.3
     },
     {
       "file": "Rubik__VF.ttf",
@@ -2174,13 +2174,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 630.6,
+      "patch_ms": 754.8,
       "errors": [],
       "family": "Afaf Rubik Light",
       "subfamily": "Light",
       "orig_glyphs": 334,
       "total_glyphs": 1878,
-      "woff2_kb": 56.4
+      "woff2_kb": 59.0
     },
     {
       "file": "Rubik__variable.ttf",
@@ -2188,13 +2188,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 645.4,
+      "patch_ms": 749.8,
       "errors": [],
       "family": "Afaf Rubik Light",
       "subfamily": "Light",
       "orig_glyphs": 334,
       "total_glyphs": 1878,
-      "woff2_kb": 56.6
+      "woff2_kb": 59.0
     },
     {
       "file": "Rubik__w400_full.ttf",
@@ -2202,13 +2202,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 943.4,
+      "patch_ms": 1354.1,
       "errors": [],
       "family": "Afaf Rubik",
       "subfamily": "Regular",
       "orig_glyphs": 1075,
       "total_glyphs": 2623,
-      "woff2_kb": 82.7
+      "woff2_kb": 88.3
     },
     {
       "file": "Rubik__w700_full.ttf",
@@ -2216,13 +2216,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 828.2,
+      "patch_ms": 1487.5,
       "errors": [],
       "family": "Afaf Rubik",
       "subfamily": "Bold",
       "orig_glyphs": 1078,
       "total_glyphs": 2626,
-      "woff2_kb": 82.7
+      "woff2_kb": 89.6
     },
     {
       "file": "Ruwudu__w400_full.ttf",
@@ -2230,13 +2230,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 671.1,
+      "patch_ms": 1226.0,
       "errors": [],
       "family": "Afaf Ruwudu",
       "subfamily": "Regular",
       "orig_glyphs": 882,
       "total_glyphs": 2430,
-      "woff2_kb": 67.7
+      "woff2_kb": 73.6
     },
     {
       "file": "Ruwudu__w700_full.ttf",
@@ -2244,13 +2244,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 656.5,
+      "patch_ms": 1236.0,
       "errors": [],
       "family": "Afaf Ruwudu",
       "subfamily": "Bold",
       "orig_glyphs": 882,
       "total_glyphs": 2430,
-      "woff2_kb": 69.4
+      "woff2_kb": 75.3
     },
     {
       "file": "Scheherazade_New__w400_full.ttf",
@@ -2258,13 +2258,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1152.0,
+      "patch_ms": 1750.7,
       "errors": [],
       "family": "Afaf Scheherazade New",
       "subfamily": "Regular",
       "orig_glyphs": 1774,
       "total_glyphs": 3318,
-      "woff2_kb": 126.1
+      "woff2_kb": 136.7
     },
     {
       "file": "Scheherazade_New__w700_full.ttf",
@@ -2272,13 +2272,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 1668.8,
+      "patch_ms": 2394.6,
       "errors": [],
       "family": "Afaf Scheherazade New",
       "subfamily": "Bold",
       "orig_glyphs": 1756,
       "total_glyphs": 3304,
-      "woff2_kb": 136.0
+      "woff2_kb": 146.1
     },
     {
       "file": "Tajawal__w400_full.ttf",
@@ -2286,13 +2286,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 492.3,
+      "patch_ms": 666.2,
       "errors": [],
       "family": "Afaf Tajawal",
       "subfamily": "Regular",
       "orig_glyphs": 448,
       "total_glyphs": 1996,
-      "woff2_kb": 43.8
+      "woff2_kb": 47.0
     },
     {
       "file": "Tajawal__w700_full.ttf",
@@ -2300,13 +2300,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 511.0,
+      "patch_ms": 545.7,
       "errors": [],
       "family": "Afaf Tajawal",
       "subfamily": "Bold",
       "orig_glyphs": 457,
       "total_glyphs": 2005,
-      "woff2_kb": 44.4
+      "woff2_kb": 47.9
     },
     {
       "file": "Vazirmatn__VF.ttf",
@@ -2314,13 +2314,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 710.9,
+      "patch_ms": 850.8,
       "errors": [],
       "family": "Afaf Vazirmatn",
       "subfamily": "Regular",
       "orig_glyphs": 541,
       "total_glyphs": 2089,
-      "woff2_kb": 70.9
+      "woff2_kb": 75.0
     },
     {
       "file": "Vazirmatn__variable.ttf",
@@ -2328,13 +2328,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": true,
-      "patch_ms": 675.8,
+      "patch_ms": 828.3,
       "errors": [],
       "family": "Afaf Vazirmatn",
       "subfamily": "Regular",
       "orig_glyphs": 541,
       "total_glyphs": 2089,
-      "woff2_kb": 70.7
+      "woff2_kb": 74.7
     },
     {
       "file": "Vazirmatn__w400_full.ttf",
@@ -2342,13 +2342,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 665.1,
+      "patch_ms": 919.8,
       "errors": [],
       "family": "Afaf Vazirmatn",
       "subfamily": "Regular",
       "orig_glyphs": 1124,
       "total_glyphs": 2672,
-      "woff2_kb": 70.9
+      "woff2_kb": 78.6
     },
     {
       "file": "Vazirmatn__w700_full.ttf",
@@ -2356,13 +2356,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 672.7,
+      "patch_ms": 996.3,
       "errors": [],
       "family": "Afaf Vazirmatn",
       "subfamily": "Bold",
       "orig_glyphs": 1124,
       "total_glyphs": 2672,
-      "woff2_kb": 72.1
+      "woff2_kb": 79.5
     },
     {
       "file": "Vibes__w400_full.ttf",
@@ -2370,13 +2370,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 543.5,
+      "patch_ms": 672.5,
       "errors": [],
       "family": "Afaf Vibes",
       "subfamily": "Regular",
       "orig_glyphs": 487,
       "total_glyphs": 2035,
-      "woff2_kb": 57.3
+      "woff2_kb": 60.0
     },
     {
       "file": "Zain__w400_full.ttf",
@@ -2384,13 +2384,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 726.7,
+      "patch_ms": 985.6,
       "errors": [],
       "family": "Afaf Zain",
       "subfamily": "Regular",
       "orig_glyphs": 610,
       "total_glyphs": 2158,
-      "woff2_kb": 77.9
+      "woff2_kb": 81.4
     },
     {
       "file": "Zain__w700_full.ttf",
@@ -2398,13 +2398,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 723.3,
+      "patch_ms": 896.4,
       "errors": [],
       "family": "Afaf Zain",
       "subfamily": "Bold",
       "orig_glyphs": 610,
       "total_glyphs": 2158,
-      "woff2_kb": 78.2
+      "woff2_kb": 81.6
     },
     {
       "file": "FreeSerif.ttf",
@@ -2412,13 +2412,13 @@
       "hb_ok": true,
       "woff2_ok": true,
       "is_vf": false,
-      "patch_ms": 11261.4,
+      "patch_ms": 14683.0,
       "errors": [],
       "family": "Afaf FreeSerif",
       "subfamily": "Regular",
       "orig_glyphs": 13477,
       "total_glyphs": 15025,
-      "woff2_kb": 1442.5
+      "woff2_kb": 1487.0
     }
   ]
 }

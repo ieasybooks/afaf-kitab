@@ -103,12 +103,14 @@ def test_single_font(ttf_path: Path) -> dict:
     res["total_glyphs"] = st["total_glyphs"]
 
     old_n = st["original_glyphs"]
+    blank_gid = st["blank_gid"]
     bar_start = st["bar_gid_start"]
     star_gid = st["star_gid"]
     total_n = st["total_glyphs"]
 
     # Exact GID-range sets (100% independent of post v2 vs v3 glyph names!)
-    internal_gid_range = range(old_n, bar_start)
+    # Exclude the zero-width empty `blank_gid` from internal leak alerts (verified empty & 0-adv below!)
+    internal_gid_set = set(range(old_n, bar_start)) - {blank_gid}
     bar_gids = set(range(bar_start, star_gid))
     star_gids = {star_gid}
 
@@ -123,6 +125,29 @@ def test_single_font(ttf_path: Path) -> dict:
     ftags = [fr.FeatureTag for fr in ft_out["GSUB"].table.FeatureList.FeatureRecord]
     if ftags != sorted(ftags):
         errs.append("unsorted_feature_list")
+
+    # OpenType spec forbids MultipleSubst glyphCount == 0 (rejected by Apple CoreText / iOS Safari!)
+    # Verify Afaf adds ZERO empty MultipleSubst entries beyond any pre-existing ones in the host font.
+    def count_empty_ms(ft):
+        if "GSUB" not in ft:
+            return 0
+        return sum(
+            1
+            for lk in ft["GSUB"].table.LookupList.Lookup
+            for st in lk.SubTable
+            for inner in [st.ExtSubTable if lk.LookupType == 7 else st]
+            if (st.ExtensionLookupType if lk.LookupType == 7 else lk.LookupType) == 2
+            for v in inner.mapping.values()
+            if len(v) == 0
+        )
+
+    empty_ms_out = count_empty_ms(ft_out)
+    empty_ms_orig = count_empty_ms(ft_orig)
+    if empty_ms_out > empty_ms_orig:
+        errs.append(f"afaf_added_empty_multiple_subst({empty_ms_out - empty_ms_orig})")
+    blank_name = gorder[blank_gid]
+    if glyf_out[blank_name].numberOfContours != 0 or hmtx_out[blank_name][0] != 0:
+        errs.append(f"non_empty_blank_gid({blank_gid})")
 
     orig_sub = ft_orig["name"].getDebugName(17) or ft_orig["name"].getDebugName(2) or "Regular"
     pat_ps = ft_out["name"].getDebugName(6) or ""
@@ -155,7 +180,7 @@ def test_single_font(ttf_path: Path) -> dict:
         errs.append(f"woff2_decode_fail:{e}")
 
     def check_leaks(lbl: str, infos):
-        leaked = [g for g, _ in infos if g in internal_gid_range]
+        leaked = [g for g, _ in infos if g in internal_gid_set]
         if leaked:
             errs.append(f"leak({lbl}:{leaked[:3]})")
 
