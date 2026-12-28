@@ -300,7 +300,7 @@ def run_unit_suite(afaf_hb: hb.Font, kitab_hb: hb.Font) -> tuple[int, int, list[
         af_c = [(g, p) for g, p in zip(g_af, p_af) if g != "af_blank"]
         check(f"Parity/{idx}", af_c == list(zip(g_kb, p_kb)))
 
-    # Verify OpenType / Apple CoreText compliance: zero MultipleSubst glyphCount == 0 deletions!
+    # Verify OpenType GSUB spec compliance: zero MultipleSubst glyphCount == 0 deletions
     afaf_tt = TTFont(str(AFAF_TTF))
     empty_ms = sum(
         1

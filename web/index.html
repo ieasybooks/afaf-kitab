@@ -7,11 +7,11 @@
   <meta name="description" content="خط OpenType عربي بحجم 139 كيلوبايت يحجب الألفاظ المسيئة بصريًا عبر آلة حالات مدمجة (1,389 حالة) دون JavaScript، مع محرّك WebAssembly لترقيع خطوط عربية في المتصفح (مُختبر 172/172 خطًا في HarfBuzz وChrome OTS).">
   <link rel="canonical" href="https://afaf-kitab.ieasybooks.com/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="preload" href="./AfafKitab.woff2?v=2.4" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./AfafKitab.woff2?v=2.5" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/Kitab-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/IBMPlexSansArabic-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=2.4">
+  <link rel="stylesheet" href="./style.css?v=2.5">
 </head>
 <body>
 
@@ -75,9 +75,11 @@
             <span>جرّب الكتابة مباشرةً (جرّب التبديل بين الخطّين)</span>
             <span class="specimen-meta-mono" id="hero-dom-badge" dir="ltr">plain text only</span>
           </div>
-          <div id="hero-proof" class="af-font pal-ink" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" lang="ar" dir="rtl" aria-label="معاينة حجب الألفاظ المسيئة الفوري">تعليق مسيء: يا كلب، يا حماااار، كل تبن، يلعن شكلك!
+          <textarea id="hero-proof" class="af-font pal-ink" spellcheck="false" autocomplete="off" aria-label="معاينة حجب الألفاظ المسيئة الفوري">تعليق مسيء:
+يا كلب، يا حماااار،
+كل تبن، يلعن شكلك!
 جمل سليمة: شرم الشيخ، كلب أهل الكهف، حمار وحشي.
-آية كريمة: بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ — وَالْعَيْنَ بِالْعَيْنِ.</div>
+آية كريمة: بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ — وَالْعَيْنَ بِالْعَيْنِ.</textarea>
           <div class="specimen-foot">
             <div class="ff-switch">
               <span class="ff-label" dir="ltr">font-family:</span>
@@ -207,20 +209,23 @@
 
       <div class="scene-wrap" id="scene-wrap">
         <div id="scene-editor" role="tabpanel" aria-labelledby="tab-editor">
-          <div id="pg-textarea" class="af-font pal-ink mode-default pg-target" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" lang="ar" dir="rtl" aria-label="ساحة تجربة خط عفاف كتاب">١) سباب وتمويه (يُحجب افتراضيًا): يا كلب، ابن الكلب، يا حماااار، كل تبن، يَلْعَنُ شَكْلَكَ!
-٢) إساءات أخف (تُحجب في الوضع الصارم ss01): هذا كلام غبي وتافه وحقير وسخيف.
-٣) سياق سليم (لا يُمسّ أبدًا): شرم الشيخ، كلب أهل الكهف، حمار وحشي، العين بالعين، قواد الجيش.</div>
+          <textarea id="pg-textarea" class="af-font pal-ink mode-default pg-target" spellcheck="false" autocomplete="off" aria-label="ساحة تجربة خط عفاف كتاب">١) سباب وتمويه (يُحجب افتراضيًا):
+يا كلب، ابن الكلب، يا حماااار، كل تبن، يَلْعَنُ شَكْلَكَ!
+٢) إساءات أخف (تُحجب في الوضع الصارم ss01):
+هذا كلام غبي وتافه وحقير وسخيف.
+٣) سياق سليم (لا يُمسّ أبدًا):
+شرم الشيخ، كلب أهل الكهف، حمار وحشي، العين بالعين، قواد الجيش.</textarea>
         </div>
 
         <div id="scene-compare" role="tabpanel" aria-labelledby="tab-compare" class="hidden">
           <div class="cmp-grid">
             <div class="cmp-col">
               <div class="cmp-head" dir="ltr">Afaf Kitab (active)</div>
-              <div id="cmp-afaf" class="cmp-box af-font pal-ink mode-default pg-target" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" lang="ar" dir="rtl" aria-label="النص بخط عفاف"></div>
+              <textarea id="cmp-afaf" class="cmp-box af-font pal-ink mode-default pg-target" spellcheck="false" aria-label="النص بخط عفاف"></textarea>
             </div>
             <div class="cmp-col">
               <div class="cmp-head" dir="ltr">Kitab Regular (raw)</div>
-              <div id="cmp-plain" class="cmp-box af-font plain" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" lang="ar" dir="rtl" aria-label="النص بخط كتاب العادي"></div>
+              <textarea id="cmp-plain" class="cmp-box af-font plain" spellcheck="false" aria-label="النص بخط كتاب العادي"></textarea>
             </div>
           </div>
         </div>
@@ -290,9 +295,10 @@
                 <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pmode="mode-reveal">إظهار ss04</button>
               </div>
             </div>
-            <div id="patcher-preview" class="af-user-font pal-ink mode-default" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" lang="ar" dir="rtl" aria-label="معاينة الخط المرقع">تجربة حيّة لخطّك المرقع: يا كلب، يا حماااار، كل تبن، يلعن شكلك!
+            <textarea id="patcher-preview" class="af-user-font pal-ink mode-default" spellcheck="false" autocomplete="off" aria-label="معاينة الخط المرقع">تجربة حيّة لخطّك المرقع:
+يا كلب، يا حماااار، كل تبن، يلعن شكلك!
 جمل سليمة (تبقى كما هي): شرم الشيخ، كلب أهل الكهف، حمار وحشي، والعين بالعين.
-في الوضع الصارم ss01: هذا تعليق غبي وتافه وحقير.</div>
+في الوضع الصارم ss01: هذا تعليق غبي وتافه وحقير.</textarea>
             <div class="specimen-foot">
               <div class="patcher-dl-row">
                 <button type="button" class="btn btn-primary" id="btn-dl-ttf">
@@ -497,6 +503,11 @@
 /* Pure-CSS hover-to-reveal spoiler (zero JS!) */
 .arabic-comments:hover {
   font-feature-settings: "ss04" 1;
+}
+
+/* Safari / WebKit: RTL textareas split shaping runs at preserved spaces under pre-wrap */
+textarea.arabic-comments {
+  white-space: pre-line;
 }</pre>
       </div>
     </section>
@@ -515,7 +526,7 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=2.4" defer></script>
-  <script src="./patcher.js?v=2.4" defer></script>
+  <script src="./app.js?v=2.5" defer></script>
+  <script src="./patcher.js?v=2.5" defer></script>
 </body>
 </html>

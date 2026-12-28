@@ -2344,9 +2344,9 @@ pub fn patch_ttf_with_bundle(
     );
 
     // 3c: Pre-shaping cleanup: collapse unused internal DFA/boundary marks -> `blank` (SingleSubst),
-    //     then absorb all `blank`s via spec-compliant Type 4 LigatureSubst (`[g, blank+] -> g`, MFS blank_only)!
-    //     Zero illegal MultipleSubst `glyphCount == 0` deletions (Apple CoreText / iOS Safari compliant!)
-    //     AND clean words enter host ccmp/init/medi/fina/rlig/calt/GPOS with ZERO stray marks!
+    //     then absorb all `blank`s via spec-compliant Type 4 LigatureSubst (`[g, blank+] -> g`, MFS blank_only).
+    //     Avoids OpenType-prohibited MultipleSubst `glyphCount == 0` deletions AND keeps clean words
+    //     free of extra marks before host ccmp/init/medi/fina/rlig/calt/GPOS.
     let mut dead_pre_map: BTreeMap<GlyphId16, GlyphId16> = BTreeMap::new();
     for &g in q_marks
         .iter()
@@ -3124,8 +3124,8 @@ pub fn patch_ttf_with_bundle(
     }
 
     // 5f: Final cleanup — collapse all surviving Afaf control marks & HIDE_MARK -> `blank` (SingleSubst),
-    //     then absorb trailing `blank`s via textbook Base+Mark Type 4 LigatureSubst (zero MultipleSubst -> []
-    //     for Apple CoreText compliance, zero Mark+Base LigatureSets, and 100% bit-for-bit ss04 GPOS parity!).
+    //     then absorb trailing `blank`s via Base+Mark Type 4 LigatureSubst (spec-compliant, zero
+    //     MultipleSubst `glyphCount == 0`, and 100% bit-for-bit ss04 GPOS parity).
     let mut final_blank_map: BTreeMap<GlyphId16, GlyphId16> =
         all_bad_marks.iter().map(|&g| (g, blank)).collect();
     final_blank_map.insert(hide_mark, blank);

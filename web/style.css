@@ -42,8 +42,8 @@
 }
 @font-face {
   font-family: "Afaf Kitab";
-  src: url("./AfafKitab.woff2?v=2.4") format("woff2"),
-       url("./AfafKitab.ttf?v=2.4") format("truetype");
+  src: url("./AfafKitab.woff2?v=2.5") format("woff2"),
+       url("./AfafKitab.ttf?v=2.5") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: block;
@@ -294,23 +294,20 @@ code {
 /* Font styling & OpenType Modes */
 .af-font {
   font-family: "Afaf Kitab", "Kitab Plain", serif;
-  font-variant-ligatures: common-ligatures contextual;
-  -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1;
-  font-feature-settings: "liga" 1, "clig" 1, "calt" 1;
   font-palette: --af-ink;
 }
 .af-font.plain { font-family: "Kitab Plain", serif; }
-.af-font.pal-ink, #hero-proof.pal-ink { font-palette: --af-ink; }
-.af-font.pal-dark, #hero-proof.pal-dark { font-palette: --af-dark; background: var(--dark-bg); color: var(--dark-ink); }
-.af-font.pal-mist, #hero-proof.pal-mist { font-palette: --af-mist; }
-.af-font.pal-crimson, #hero-proof.pal-crimson { font-palette: --af-crimson; }
+.af-font.pal-ink { font-palette: --af-ink; }
+.af-font.pal-dark { font-palette: --af-dark; background: var(--dark-bg); color: var(--dark-ink); }
+.af-font.pal-mist { font-palette: --af-mist; }
+.af-font.pal-crimson { font-palette: --af-crimson; }
 
-.af-font.mode-default { font-feature-settings: "liga" 1, "clig" 1, "calt" 1; }
-.af-font.mode-strict { font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ss01" 1; }
-.af-font.mode-stars { font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ss02" 1; }
-.af-font.mode-hint { font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ss03" 1; }
-.af-font.mode-stars-hint { font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ss02" 1, "ss03" 1; }
-.af-font.mode-reveal { font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ss04" 1; }
+.af-font.mode-default { font-feature-settings: normal; }
+.af-font.mode-strict { font-feature-settings: "ss01" 1; }
+.af-font.mode-stars { font-feature-settings: "ss02" 1; }
+.af-font.mode-hint { font-feature-settings: "ss03" 1; }
+.af-font.mode-stars-hint { font-feature-settings: "ss02" 1, "ss03" 1; }
+.af-font.mode-reveal { font-feature-settings: "ss04" 1; }
 
 .spoiler-hover {
   cursor: pointer;
@@ -324,12 +321,13 @@ code {
 #hero-proof {
   display: block;
   width: 100%;
-  min-height: 220px;
+  min-height: 280px;
   padding: 20px 22px;
   border: 0;
   resize: vertical;
-  overflow: auto;
-  white-space: pre-wrap;
+  /* WebKit splits RTL shaping runs at preserved spaces under pre-wrap (InlineLine.cpp:406-431),
+     breaking cross-word GSUB context rules; pre-line preserves newlines while keeping words together. */
+  white-space: pre-line;
   overflow-wrap: break-word;
   background: var(--surface);
   color: var(--ink);
@@ -541,7 +539,7 @@ code {
 #pg-textarea, .cmp-box {
   display: block;
   width: 100%;
-  min-height: 220px;
+  min-height: 260px;
   padding: 22px 24px;
   border: 0;
   background: transparent;
@@ -549,8 +547,7 @@ code {
   font-size: var(--pg-sz);
   line-height: 2.05;
   resize: vertical;
-  overflow: auto;
-  white-space: pre-wrap;
+  white-space: pre-line;
   overflow-wrap: break-word;
 }
 
@@ -833,30 +830,26 @@ tr:last-child td { border-bottom: 0; }
 }
 .af-user-font {
   font-family: "Afaf User Font", "IBM Plex Sans Arabic", serif;
-  font-variant-ligatures: common-ligatures contextual;
-  -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1;
-  font-feature-settings: "liga" 1, "clig" 1, "calt" 1;
   font-palette: --af-user-ink;
 }
-.af-user-font.pal-ink, #patcher-preview.pal-ink { font-palette: --af-user-ink; }
-.af-user-font.pal-dark, #patcher-preview.pal-dark { font-palette: --af-user-dark; background: var(--dark-bg); color: var(--dark-ink); }
-.af-user-font.pal-mist, #patcher-preview.pal-mist { font-palette: --af-user-mist; }
-.af-user-font.pal-crimson, #patcher-preview.pal-crimson { font-palette: --af-user-crimson; }
-.af-user-font.mode-default { font-feature-settings: "liga" 1, "clig" 1, "calt" 1; }
-.af-user-font.mode-strict { font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ss01" 1; }
-.af-user-font.mode-stars { font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ss02" 1; }
-.af-user-font.mode-hint { font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ss03" 1; }
-.af-user-font.mode-reveal { font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ss04" 1; }
+.af-user-font.pal-ink { font-palette: --af-user-ink; }
+.af-user-font.pal-dark { font-palette: --af-user-dark; background: var(--dark-bg); color: var(--dark-ink); }
+.af-user-font.pal-mist { font-palette: --af-user-mist; }
+.af-user-font.pal-crimson { font-palette: --af-user-crimson; }
+.af-user-font.mode-default { font-feature-settings: normal; }
+.af-user-font.mode-strict { font-feature-settings: "ss01" 1; }
+.af-user-font.mode-stars { font-feature-settings: "ss02" 1; }
+.af-user-font.mode-hint { font-feature-settings: "ss03" 1; }
+.af-user-font.mode-reveal { font-feature-settings: "ss04" 1; }
 
 #patcher-preview {
   display: block;
   width: 100%;
-  min-height: 215px;
+  min-height: 250px;
   padding: 20px 22px;
   border: 0;
   resize: vertical;
-  overflow: auto;
-  white-space: pre-wrap;
+  white-space: pre-line;
   overflow-wrap: break-word;
   background: var(--surface);
   color: var(--ink);
@@ -906,5 +899,5 @@ tr:last-child td { border-bottom: 0; }
 }
 @media (max-width: 520px) {
   .stats-grid, .pstats-grid { grid-template-columns: 1fr; }
-  #hero-proof { min-height: 272px; font-size: 22px; padding: 16px 18px; }
+  #hero-proof { min-height: 320px; font-size: 22px; padding: 16px 18px; }
 }

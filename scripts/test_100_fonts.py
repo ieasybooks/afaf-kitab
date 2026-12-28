@@ -126,7 +126,7 @@ def test_single_font(ttf_path: Path) -> dict:
     if ftags != sorted(ftags):
         errs.append("unsorted_feature_list")
 
-    # OpenType spec forbids MultipleSubst glyphCount == 0 (rejected by Apple CoreText / iOS Safari!)
+    # OpenType GSUB spec prohibits MultipleSubst glyphCount == 0.
     # Verify Afaf adds ZERO empty MultipleSubst entries beyond any pre-existing ones in the host font.
     def count_empty_ms(ft):
         if "GSUB" not in ft:

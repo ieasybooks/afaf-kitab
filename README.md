@@ -58,7 +58,8 @@ Tested end-to-end across **172 real Arabic fonts** (`64` Variable Fonts + `108` 
 > [!IMPORTANT]
 > **Known OpenType & Renderer Limitations**
 > - **Approximated bar widths:** Bars snap to 9 width buckets per font, so toggling `:hover` (`ss04`) can cause minor horizontal reflow (up to ~17% width delta on some words).
-> - **Required features (`liga` / `clig`) & iOS Safari `<textarea>`:** Redaction and final mark cleanup live in `liga` + `clig` (enabled by default in browsers, HarfBuzz, and CoreText DOM text); explicitly disabling both (`font-variant-ligatures: none`) disables masking. On iOS Safari, native `<textarea>` disables ligatures and `font-palette` — use `<div contenteditable="plaintext-only">` for live editable fields on iOS.
+> - **Required features (`liga` / `clig`) & `letter-spacing`:** Redaction and final mark cleanup live in `liga` + `clig` (enabled by default in browsers, HarfBuzz, and CoreText); explicitly disabling both (`font-variant-ligatures: none`) or setting any non-zero `letter-spacing` disables masking across engines.
+> - **Safari / WebKit RTL `<textarea>` & `pre-wrap`:** WebKit (`InlineLine.cpp:406-431`) splits RTL text into independent shaping runs at every preserved space under `white-space: pre`, `pre-wrap`, or `break-spaces`, which breaks cross-word context rules (like `يا كلب` or `كل تبن`). On `<textarea>` elements, add `white-space: pre-line;` (preserves newlines and clean RTL alignment; or `direction: ltr; unicode-bidi: plaintext; text-align: right;` if double-space preservation in WebKit is required). Soft line-wrapping that splits a two-word phrase across separate lines also breaks cross-word context in all engines.
 > - **Font loading (`font-display: block`):** Prefer `font-display: block` over `swap` to avoid briefly flashing unmasked fallback text before the webfont loads.
 > - **Existing color fonts & stylistic sets:** Fonts with pre-existing `COLR`/`CPAL` tables retain their original color tables (Afaf bars render monochrome in text color), and fonts that already define `ss01`–`ss04` (e.g. IBM Plex alternate zero) activate both their host alternates and Afaf's toggles when enabled.
 > - **Tested renderers:** Verified programmatically in HarfBuzz (`uharfbuzz`) and Chromium/Chrome OTS; CoreText (Safari), DirectWrite (Edge/Windows), and Firefox have not yet been exhaustively matrix-tested.
@@ -91,6 +92,11 @@ Tested end-to-end across **172 real Arabic fonts** (`64` Variable Fonts + `108` 
 .arabic-text:hover {
   font-feature-settings: "ss04" 1;
 }
+
+/* Safari / WebKit: prevent RTL pre-wrap space splitting in native textareas */
+textarea.arabic-text {
+  white-space: pre-line;
+}
 ```
 
 ### OpenType Features
@@ -105,8 +111,8 @@ Tested end-to-end across **172 real Arabic fonts** (`64` Variable Fonts + `108` 
 1. **Pass 0 (`ccmp`, `MFS 0`):** Emits a hidden 29-class canonical Arabic shadow mark per letter (`أ/إ/آ/ا/ٱ → ا`, `ة/ه → ه`, `ى/ي/ئ/ی → ي`, `و/ؤ → و`, `ك/ک → ك`), tags tatweel (`ـ`) separately so the DFA ignores it, inserts word-start `Q[0]` and word-end `WEND`, and ignores harakat and `ZWJ`/`ZWNJ`.
 2. **Pass 1 (`MFS 0`, 1,389-State Hopcroft DFA):** Runs the minimized sparse DFA (`L_elong(words) \ SAFE_ALLOWLIST`) in a single `O(N)` pass using 139 bin-packed `SingleSubst` helpers — catching arbitrary consecutive letter elongation (`حماااااار`) while strictly preserving doubled-letter minimums (`اللعين` never matches `العين`).
 3. **Pass 2 (`MFS 1`, Cross-Word Context):** Evaluates adjacent word tags across spaces using role-preserving T1 clones and 1-glyph LookAhead/Backtrack passes (`404` compiled rules from 17 specs) so overlapping multi-word insults (`أنت ابن الكلب`, `يا ملعون أبوك`, `أنت وسخة`) never consume shared context roles or downgrade T1 words, while rescuing benign collocations (`شرم الشيخ`, `يا كلب صيد`, `حمار وحشي`).
-4. **Pass 3 (`MFS 2`, `ReverseChainSingleSubst` Type 8):** Propagates `BAD_T1` / `BAD_T2` backwards to the word start, tags `FIRST` / `MID` / `LAST` / `SINGLE` caps, and deletes all unused internal marks (`MultipleSubst -> []`) before host `ccmp`/`init`/`medi`/`fina`/`rlig`/`calt` so clean words remain 100% bit-for-bit identical in `GPOS`.
-5. **Post-Arabic Stage (`ss04` → `ss01` → `ss02` → `ss03` → `liga`/`clig`):** Ordered strictly by `LookupListIndex` inside the shared post-Arabic discretionary stage — allowing lossless `ss04` reveal, `ss01` strictness promotion, `ss02` star switching, `ss03` first-letter isolation (including decomposing 2-letter ligatures), forward+backward harakat/hamza/ligated-diacritic suppression, seamless width-bucketed `COLR/CPAL` bar substitution, and spec-compliant `LigatureSubst` cleanup of all Afaf control marks before `GPOS` (zero `glyphCount == 0` `MultipleSubst` deletions for Apple CoreText / iOS Safari compatibility).
+4. **Pass 3 (`MFS 2`, `ReverseChainSingleSubst` Type 8):** Propagates `BAD_T1` / `BAD_T2` backwards to the word start, tags `FIRST` / `MID` / `LAST` / `SINGLE` caps, collapses unused internal marks to `BLANK`, and absorbs them via spec-compliant `LigatureSubst` (`[base, BLANK+] -> base`, `MFS 5`) before host `ccmp`/`init`/`medi`/`fina`/`rlig`/`calt` so clean words remain 100% bit-for-bit identical in `GPOS`.
+5. **Post-Arabic Stage (`ss04` → `ss01` → `ss02` → `ss03` → `liga`/`clig`):** Ordered strictly by `LookupListIndex` inside the shared post-Arabic discretionary stage — allowing lossless `ss04` reveal, `ss01` strictness promotion, `ss02` star switching, `ss03` first-letter isolation (including decomposing 2-letter ligatures), forward+backward harakat/hamza/ligated-diacritic suppression, seamless width-bucketed `COLR/CPAL` bar substitution, and spec-compliant `SingleSubst` + `LigatureSubst` cleanup before `GPOS` (zero `glyphCount == 0` `MultipleSubst` deletions; heavily tatweeled redacted words may retain invisible zero-advance `af_blank` glyphs).
 
 ## Rebuild & Evaluate
 

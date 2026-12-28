@@ -93,9 +93,127 @@ pub fn patch_afaf_default(
     patch_ttf_with_bundle(&sfnt, &bundle, custom_family)
 }
 
-/// Encode raw patched `.ttf` bytes into a `.woff2` web font using pure-Rust `woff2-rs`.
+/// Read a WOFF2 UIntBase128 value starting at `pos`, returning `(value, next_pos)`.
+fn read_u128_base(data: &[u8], pos: usize) -> Result<(u32, usize), String> {
+    let mut accum: u32 = 0;
+    for i in 0..5 {
+        let b = *data.get(pos + i).ok_or("Truncated WOFF2 UIntBase128")?;
+        if i == 0 && b == 0x80 {
+            return Err("Invalid leading zero in WOFF2 UIntBase128".into());
+        }
+        if (accum & 0xFE00_0000) != 0 {
+            return Err("Overflow in WOFF2 UIntBase128".into());
+        }
+        accum = (accum << 7) | u32::from(b & 0x7F);
+        if (b & 0x80) == 0 {
+            return Ok((accum, pos + i + 1));
+        }
+    }
+    Err("Unterminated WOFF2 UIntBase128".into())
+}
+
+/// Encode a `u32` as a WOFF2 UIntBase128 byte sequence.
+fn write_u128_base(val: u32) -> Vec<u8> {
+    let mut rev = Vec::with_capacity(5);
+    rev.push((val & 0x7F) as u8);
+    let mut v = val >> 7;
+    while v > 0 {
+        rev.push(((v & 0x7F) as u8) | 0x80);
+        v >>= 7;
+    }
+    rev.reverse();
+    rev
+}
+
+/// Read the `glyf` table length from a raw SFNT header/table directory.
+fn sfnt_table_len(sfnt: &[u8], tag: &[u8; 4]) -> Option<u32> {
+    if sfnt.len() < 12 {
+        return None;
+    }
+    let num_tables = u16::from_be_bytes([sfnt[4], sfnt[5]]) as usize;
+    for i in 0..num_tables {
+        let off = 12 + i * 16;
+        if off + 16 > sfnt.len() {
+            return None;
+        }
+        if &sfnt[off..off + 4] == tag {
+            return Some(u32::from_be_bytes([
+                sfnt[off + 12],
+                sfnt[off + 13],
+                sfnt[off + 14],
+                sfnt[off + 15],
+            ]));
+        }
+    }
+    None
+}
+
+/// Work around `woff2-rs 0.1.0` writing the pre-transform source `glyf` length instead of the
+/// reconstructed `glyf` length (`restored_len`) into the WOFF2 table directory `origLength` field,
+/// which breaks FreeType 2.14.2 glyph rendering (causing blank bars/stars in Linux WebKit/FreeType).
+fn fix_woff2_glyf_orig_length(mut w2: Vec<u8>) -> Result<Vec<u8>, String> {
+    if w2.len() < 48 || &w2[0..4] != b"wOF2" {
+        return Err("Invalid WOFF2 output".into());
+    }
+    let decoded = wuff::decompress_woff2(&w2)
+        .map_err(|e| format!("WOFF2 self-check decompression failed: {e:?}"))?;
+    let Some(restored_glyf_len) = sfnt_table_len(&decoded, b"glyf") else {
+        return Ok(w2);
+    };
+
+    let num_tables = u16::from_be_bytes([w2[12], w2[13]]) as usize;
+    let mut pos = 48usize;
+    let mut glyf_orig_range: Option<(usize, usize, u32)> = None;
+    for _ in 0..num_tables {
+        let flags = *w2.get(pos).ok_or("Truncated WOFF2 table directory")?;
+        pos += 1;
+        let tag_idx = flags & 0x3F;
+        let transform_ver = (flags >> 6) & 0x03;
+        if tag_idx == 63 {
+            if pos + 4 > w2.len() {
+                return Err("Truncated WOFF2 custom tag".into());
+            }
+            pos += 4;
+        }
+        let orig_start = pos;
+        let (orig_len, orig_end) = read_u128_base(&w2, pos)?;
+        pos = orig_end;
+        let is_glyf_or_loca = tag_idx == 10 || tag_idx == 11;
+        let has_transform = if is_glyf_or_loca {
+            transform_ver == 0
+        } else {
+            transform_ver != 0
+        };
+        if has_transform {
+            let (_, tf_end) = read_u128_base(&w2, pos)?;
+            pos = tf_end;
+        }
+        if tag_idx == 10 && transform_ver == 0 {
+            glyf_orig_range = Some((orig_start, orig_end, orig_len));
+            break;
+        }
+    }
+
+    if let Some((start, end, cur_orig)) = glyf_orig_range {
+        if cur_orig != restored_glyf_len {
+            let replacement = write_u128_base(restored_glyf_len);
+            w2.splice(start..end, replacement);
+            let new_len = u32::try_from(w2.len())
+                .map_err(|_| "WOFF2 output exceeds 4 GB".to_string())?;
+            w2[8..12].copy_from_slice(&new_len.to_be_bytes());
+            // Verify the patched container still decompresses cleanly!
+            wuff::decompress_woff2(&w2)
+                .map_err(|e| format!("WOFF2 post-fix decompression failed: {e:?}"))?;
+        }
+    }
+    Ok(w2)
+}
+
+/// Encode raw patched `.ttf` bytes into a `.woff2` web font using pure-Rust `woff2-rs`,
+/// normalizing transformed `glyf.origLength` to the reconstructed length for FreeType interop.
 pub fn encode_ttf_to_woff2(ttf_bytes: &[u8]) -> Result<Vec<u8>, String> {
-    woff2_rs::encode(ttf_bytes).map_err(|e| format!("WOFF2 encoding failed: {e}"))
+    let raw = woff2_rs::encode(ttf_bytes).map_err(|e| format!("WOFF2 encoding failed: {e}"))?;
+    fix_woff2_glyf_orig_length(raw)
 }
 
 // ---------------------------------------------------------------------------

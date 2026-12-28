@@ -800,9 +800,9 @@ def compile_afaf_font():
         return wrap_extension_lookup(subtables, flags=flags, markFilterSet=mfs)
 
     # 3c: Pre-shaping cleanup: collapse unused internal DFA/boundary marks -> BLANK (Type 1 SingleSubst),
-    #     then absorb all BLANKs via spec-compliant Type 4 LigatureSubst (`[base, BLANK+] -> base`, MFS 5)!
-    #     Zero illegal MultipleSubst `glyphCount == 0` deletions (Apple CoreText / iOS Safari compliant!) AND
-    #     zero stray BLANKs before Kitab's ccmp/init/medi/fina/rlig/calt/GPOS (0/6,236 Quran GPOS diffs!).
+    #     then absorb all BLANKs via spec-compliant Type 4 LigatureSubst (`[base, BLANK+] -> base`, MFS 5).
+    #     Avoids OpenType-prohibited MultipleSubst `glyphCount == 0` deletions AND leaves zero stray BLANKs
+    #     before Kitab's ccmp/init/medi/fina/rlig/calt/GPOS (0/6,236 Quran GPOS diffs!).
     dead_pre = Q + L_MARK + [TAT_MARK, WEND, SEP] + res_glyphs
     add_ccmp(make_single_lookup({g: BLANK for g in dead_pre}, flags=0))
     absorb_pre_ligs = {
@@ -1096,8 +1096,8 @@ def compile_afaf_font():
         )
 
     # 5f: Final cleanup — collapse all surviving Afaf control marks & HIDE_MARK -> BLANK (SingleSubst),
-    #     then absorb trailing BLANKs via textbook Base+Mark Type 4 LigatureSubst (zero MultipleSubst -> []
-    #     for Apple CoreText compliance, zero Mark+Base LigatureSets, and 100% bit-for-bit ss04 GPOS parity!).
+    #     then absorb trailing BLANKs via Base+Mark Type 4 LigatureSubst (spec-compliant, zero
+    #     MultipleSubst `glyphCount == 0`, and 100% bit-for-bit ss04 GPOS parity).
     add_clig(make_single_lookup({g: BLANK for g in (ALL_BAD_MARKS + [HIDE_MARK])}, flags=0))
     absorb_post_ligs: dict[str, list[tuple[list[str], str]]] = {
         g: [([BLANK, BLANK], g), ([BLANK], g)]
@@ -1108,8 +1108,7 @@ def compile_afaf_font():
     add_clig(make_lig_ext_lookup(absorb_post_ligs, flags=FLAG_MFS_ONLY, mfs=5))
 
     # -----------------------------------------------------------------------
-    # Wire Post-Shaping Features (calt + ss01..ss04) keeping FeatureList strictly sorted!
-    # Using `calt` (not `clig`) matches PoetryKitab & TashkeelKitab for full iOS Safari / CoreText support!
+    # Wire Post-Shaping Features (liga/clig + ss01..ss04) keeping FeatureList strictly sorted!
     # -----------------------------------------------------------------------
     def attach_feature_sorted(tag: str, lk_indices: list[int]):
         found = False

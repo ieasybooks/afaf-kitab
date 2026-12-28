@@ -101,7 +101,9 @@
       styleDecl +
       `  font-display: block;\n` +
       `}\n` +
-      `.arabic { font-family: "${stats.family_name}", sans-serif; }`
+      `.arabic { font-family: "${stats.family_name}", sans-serif; }\n` +
+      `/* Safari / WebKit: prevent RTL pre-wrap space splitting on textareas */\n` +
+      `textarea.arabic { white-space: pre-line; }`
     );
   }
 

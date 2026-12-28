@@ -1,36 +1,12 @@
 (() => {
   'use strict';
 
-  // --- Editable plain-text helpers (uses contenteditable="plaintext-only" so iOS Safari CoreText runs
-  //     full OpenType liga/clig + COLR font-palette instead of native <textarea>'s restricted shaper!) ---
-  function getEditorText(el) {
-    return el.tagName === 'TEXTAREA' ? el.value : (el.textContent || '');
-  }
-  function setEditorText(el, val) {
-    if (el.tagName === 'TEXTAREA') {
-      el.value = val;
-    } else {
-      el.textContent = val;
-    }
-  }
-  // Fallback for older Firefox builds without contenteditable="plaintext-only"
-  document.querySelectorAll('[contenteditable="plaintext-only"]').forEach((el) => {
-    if (!el.isContentEditable) {
-      el.contentEditable = 'true';
-      el.addEventListener('paste', (e) => {
-        e.preventDefault();
-        const plain = (e.clipboardData || window.clipboardData).getData('text/plain');
-        document.execCommand('insertText', false, plain);
-      });
-    }
-  });
-
   // --- Hero live specimen ---
   const heroProof = document.getElementById('hero-proof');
   const heroDomBadge = document.getElementById('hero-dom-badge');
 
   function updateHeroBadge() {
-    const words = getEditorText(heroProof).trim().split(/\s+/).filter(Boolean).length;
+    const words = heroProof.value.trim().split(/\s+/).filter(Boolean).length;
     heroDomBadge.textContent = `${words} plain Arabic words · 0 masks in DOM`;
   }
   heroProof.addEventListener('input', updateHeroBadge);
@@ -92,7 +68,7 @@
   // --- Section 02: Playground ---
   const pgSec = document.getElementById('playground');
   const pgText = document.getElementById('pg-textarea');
-  const defaultPgText = getEditorText(pgText);
+  const defaultPgText = pgText.value;
   const cmpAfaf = document.getElementById('cmp-afaf');
   const cmpPlain = document.getElementById('cmp-plain');
   const sceneWrap = document.getElementById('scene-wrap');
@@ -105,15 +81,15 @@
   };
 
   function syncText(val, source) {
-    if (source !== pgText) setEditorText(pgText, val);
-    if (source !== cmpAfaf) setEditorText(cmpAfaf, val);
-    if (source !== cmpPlain) setEditorText(cmpPlain, val);
+    if (source !== pgText) pgText.value = val;
+    if (source !== cmpAfaf) cmpAfaf.value = val;
+    if (source !== cmpPlain) cmpPlain.value = val;
   }
-  syncText(getEditorText(pgText), null);
+  syncText(pgText.value, null);
 
-  pgText.addEventListener('input', () => syncText(getEditorText(pgText), pgText));
-  cmpAfaf.addEventListener('input', () => syncText(getEditorText(cmpAfaf), cmpAfaf));
-  cmpPlain.addEventListener('input', () => syncText(getEditorText(cmpPlain), cmpPlain));
+  pgText.addEventListener('input', () => syncText(pgText.value, pgText));
+  cmpAfaf.addEventListener('input', () => syncText(cmpAfaf.value, cmpAfaf));
+  cmpPlain.addEventListener('input', () => syncText(cmpPlain.value, cmpPlain));
 
   wireSegmentedGroup(document.querySelectorAll('[data-scene]'), 'aria-selected', (btn) => {
     Object.entries(scenes).forEach(([name, el]) => {
