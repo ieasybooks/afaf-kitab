@@ -9,7 +9,7 @@ const outDir = join(root, "build");
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(join(outDir, "fonts"), { recursive: true });
 
-for (const file of ["index.html", "style.css", "app.js", "patcher.js", "patcher-worker.js", "favicon.svg", "_headers"]) {
+for (const file of ["index.html", "style.css", "app.js", "patcher.js", "patcher-worker.js", "favicon.svg", "demo-poster.png", "_headers"]) {
   cpSync(join(root, "web", file), join(outDir, file));
 }
 cpSync(join(root, "OFL-1.1.txt"), join(outDir, "OFL-1.1.txt"));
@@ -45,6 +45,7 @@ const required = [
   "patcher.js",
   "patcher-worker.js",
   "favicon.svg",
+  "demo-poster.png",
   "OFL-1.1.txt",
   "_headers",
   "afaf_engine.wasm",

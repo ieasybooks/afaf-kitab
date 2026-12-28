@@ -7,11 +7,22 @@
   <meta name="description" content="خط OpenType عربي بحجم 139 كيلوبايت يحجب الألفاظ المسيئة بصريًا عبر آلة حالات مدمجة (1,389 حالة) دون JavaScript، مع محرّك WebAssembly لترقيع خطوط عربية في المتصفح (مُختبر 172/172 خطًا في HarfBuzz وChrome OTS).">
   <link rel="canonical" href="https://afaf-kitab.ieasybooks.com/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afaf-kitab.ieasybooks.com/">
+  <meta property="og:title" content="Afaf Kitab — Live Arabic Profanity Masking Inside a Font">
+  <meta property="og:description" content="139.5 KB OpenType font with a 1,389-state Hopcroft DFA and 404 cross-word context rules that visually masks Arabic profanity without JavaScript — plus an in-browser WASM patcher tested on 172/172 Arabic fonts.">
+  <meta property="og:image" content="https://afaf-kitab.ieasybooks.com/demo-poster.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Afaf Kitab — Live Arabic Profanity Masking Inside a Font">
+  <meta name="twitter:description" content="139.5 KB OpenType font with 1,389 DFA states + in-browser WASM patcher tested on 172/172 Arabic fonts. Same word, context decides. Zero JS.">
+  <meta name="twitter:image" content="https://afaf-kitab.ieasybooks.com/demo-poster.png">
   <link rel="preload" href="./AfafKitab.woff2?v=2.7" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/Kitab-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/IBMPlexSansArabic-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=2.7">
+  <link rel="stylesheet" href="./style.css?v=2.8">
 </head>
 <body>
 
@@ -42,13 +53,11 @@
       <div class="hero-grid">
         <div>
           <div class="folio-meta">
-            <bdi dir="ltr">139 KB WOFF2</bdi>
+            <bdi dir="ltr">139.5 KB WOFF2</bdi>
             <span class="sep">/</span>
             <bdi dir="ltr">1,389 DFA states</bdi>
             <span class="sep">/</span>
-            <bdi dir="ltr">97.31% post-precision</bdi>
-            <span class="sep">/</span>
-            <bdi dir="ltr">172/172 fonts OTS</bdi>
+            <bdi dir="ltr">172 fonts OTS</bdi>
             <span class="sep">/</span>
             <bdi dir="ltr">0 JS</bdi>
           </div>
@@ -72,8 +81,8 @@
 
         <div class="specimen">
           <div class="specimen-head">
-            <span>جرّب الكتابة مباشرةً (جرّب التبديل بين الخطّين)</span>
-            <span class="specimen-meta-mono" id="hero-dom-badge" dir="ltr">plain text only</span>
+            <span>حقل نصي قابل للتعديل — بلا حجب في النص</span>
+            <span class="specimen-meta-mono" id="hero-dom-badge" dir="ltr">0 masks in DOM</span>
           </div>
           <textarea id="hero-proof" class="af-font pal-ink" spellcheck="false" autocomplete="off" aria-label="معاينة حجب الألفاظ المسيئة الفوري">تعليق مسيء:
 يا كلب، يا حماااار،
@@ -464,24 +473,28 @@
       </div>
     </section>
 
-    <!-- 06. CSS Usage -->
+    <!-- 06. CSS Usage & Limitations -->
     <section class="block" id="install">
       <div class="sec-head">
         <div>
           <span class="sec-index">06</span>
-          <h2>التضمين في <bdi dir="ltr">CSS</bdi></h2>
-          <p class="sec-desc">أضف الخط في صفحتك وتحكّم بدرجة الصرامة وشكل الحجب ولوحة الألوان عبر خصائص <bdi dir="ltr">OpenType</bdi> القياسية (يُفضّل <code dir="ltr">font-display: block</code> وإبقاء ميزة <code dir="ltr">liga</code>/<code dir="ltr">clig</code> مفعّلة).</p>
+          <h2>التضمين في <bdi dir="ltr">CSS</bdi> وحدود التقنية</h2>
+          <p class="sec-desc">أسطر <bdi dir="ltr">CSS</bdi> قليلة تكفي لتفعيل الحجب البصري والتحكّم بالصرامة والألوان، مع توضيح صريح لما لا تفعله الخطوط.</p>
         </div>
       </div>
 
-      <div class="code-card">
-        <div class="code-head">
-          <span>CSS</span>
-          <button type="button" class="copy-btn" id="copy-css">نسخ الكود</button>
-        </div>
-        <pre id="css-snippet">@font-face {
+      <div class="install-grid">
+        <div class="code-card">
+          <div class="code-head">
+            <span>afaf-kitab.css</span>
+            <button type="button" class="copy-btn" id="copy-css">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>نسخ</span>
+            </button>
+          </div>
+          <pre id="css-snippet">@font-face {
   font-family: "Afaf Kitab";
-  src: url("https://afaf-kitab.ieasybooks.com/AfafKitab.woff2") format("woff2");
+  src: url("https://afaf-kitab.ieasybooks.com/AfafKitab.woff2?v=2.7") format("woff2");
   font-display: block; /* avoids briefly flashing unmasked fallback text */
 }
 
@@ -509,24 +522,43 @@
 textarea.arabic-comments {
   white-space: pre-line;
 }</pre>
+        </div>
+
+        <div class="lim-list">
+          <div class="lim-item">
+            <strong>ستر بصري للعين، لا رقابة على النص</strong>
+            <p>الحجب طبقة عرض فقط؛ عند النسخ أو الإرسال أو الفحص يبقى النص الأصلي كما كُتب، لذا لا يُغني الخط عن الرقابة الخلفية حيث تلزم.</p>
+          </div>
+          <div class="lim-item">
+            <strong>حدود التغطية والالتفاف بالمسافات</strong>
+            <p>يغطي الخط <bdi dir="ltr">8,640</bdi> صيغة مسيئة و<bdi dir="ltr">404</bdi> قاعدة سياق (استدعاء <bdi dir="ltr">62.35%</bdi> افتراضيًا و<bdi dir="ltr">67.65%</bdi> صارمًا للألفاظ النابية)، لكن تفريق الحروف بمسافات مثل «ك ل ب» أو انكسار السطر بين كلمتي عبارة مركّبة يتجاوز جداول الخطوط.</p>
+          </div>
+          <div class="lim-item">
+            <strong>حقول النص في <bdi dir="ltr">Safari</bdi> و<bdi dir="ltr">WebKit</bdi></strong>
+            <p>يفصل <bdi dir="ltr">WebKit</bdi> تشكيل النص العربي عند المسافات المحفوظة في <code>white-space: pre-wrap</code>؛ لذا استخدم <code>white-space: pre-line</code> على حقول <code>&lt;textarea&gt;</code> لتبقى القواعد العابرة للكلمات فعّالة.</p>
+          </div>
+          <div class="lim-item">
+            <strong>توافق الخطوط المُرقّعة وتباعد الحروف</strong>
+            <p>مُختبر <bdi dir="ltr">172/172</bdi> خطًا في <bdi dir="ltr">HarfBuzz</bdi> و<bdi dir="ltr">Chrome OTS</bdi>. الخطوط التي تحوي أصلًا جداول <code>COLR/CPAL</code> تحتفظ بألوانها وتظهر أشرطة عفاف بلون النص، كما أن أي <code>letter-spacing</code> غير صفري يعطّل الترابط السياقي في المتصفحات.</p>
+          </div>
+        </div>
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>مشروع من <a href="https://ieasybooks.com">iEasyBooks</a> — شقيق خطّي <a href="https://tashkeel-kitab.ieasybooks.com/">Tashkeel Kitab</a> و<a href="https://poetry-kitab.ieasybooks.com/">Poetry Kitab</a>.</div>
+    <footer>
+      <div>مشروع من <a href="https://ieasybooks.com">مبادرة الكتب الميسرة</a> · مبني على خط <bdi dir="ltr">Kitab</bdi> (<bdi dir="ltr">SIL OFL</bdi>) · شقيق <a href="https://tashkeel-kitab.ieasybooks.com/">Tashkeel Kitab</a> و<a href="https://poetry-kitab.ieasybooks.com/">Poetry Kitab</a></div>
       <div class="footer-links">
+        <a href="https://github.com/ieasybooks/afaf-kitab">GitHub</a>
         <a href="./AfafKitab.ttf?v=2.7" download="AfafKitab.ttf">AfafKitab.ttf</a>
         <a href="./AfafKitab.woff2?v=2.7" download="AfafKitab.woff2">AfafKitab.woff2</a>
         <a href="./benchmark.json">benchmark.json</a>
         <a href="./font_matrix_report.json">font_matrix_report.json</a>
         <a href="./OFL-1.1.txt">OFL-1.1.txt</a>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </main>
 
-  <script src="./app.js?v=2.7" defer></script>
+  <script src="./app.js?v=2.8" defer></script>
   <script src="./patcher.js?v=2.7" defer></script>
 </body>
 </html>

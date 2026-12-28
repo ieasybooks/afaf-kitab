@@ -2,12 +2,13 @@
   'use strict';
 
   // --- Hero live specimen ---
+  const MASK_RE = /[\u2588-\u258F\u25A0\u2217*]/g;
   const heroProof = document.getElementById('hero-proof');
   const heroDomBadge = document.getElementById('hero-dom-badge');
 
   function updateHeroBadge() {
-    const words = heroProof.value.trim().split(/\s+/).filter(Boolean).length;
-    heroDomBadge.textContent = `${words} plain Arabic words · 0 masks in DOM`;
+    const masks = (heroProof.value.match(MASK_RE) || []).length;
+    heroDomBadge.textContent = `${masks} masks in DOM`;
   }
   heroProof.addEventListener('input', updateHeroBadge);
   updateHeroBadge();
@@ -136,14 +137,15 @@
 
   // --- Copy CSS button ---
   const copyBtn = document.getElementById('copy-css');
+  const copyLabel = copyBtn.querySelector('span') || copyBtn;
   const cssSnippet = document.getElementById('css-snippet');
   copyBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(cssSnippet.textContent);
-      copyBtn.textContent = 'تم النسخ';
-      setTimeout(() => { copyBtn.textContent = 'نسخ الكود'; }, 1600);
+      copyLabel.textContent = 'تم النسخ';
+      setTimeout(() => { copyLabel.textContent = 'نسخ'; }, 1600);
     } catch {
-      copyBtn.textContent = 'انسخ يدويًا';
+      copyLabel.textContent = 'انسخ يدويًا';
     }
   });
 })();
