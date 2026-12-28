@@ -92,6 +92,29 @@
   cmpAfaf.addEventListener('input', () => syncText(cmpAfaf.value, cmpAfaf));
   cmpPlain.addEventListener('input', () => syncText(cmpPlain.value, cmpPlain));
 
+  // Synchronized diff-style scrolling between side-by-side comparison panes
+  let scrollDriver = null;
+  let scrollResetRaf = 0;
+  function syncCompareScroll(from, to) {
+    if (scrollDriver && scrollDriver !== from) return;
+    scrollDriver = from;
+    const maxFrom = from.scrollHeight - from.clientHeight;
+    const maxTo = to.scrollHeight - to.clientHeight;
+    to.scrollTop = maxFrom > 0 && maxTo > 0 ? (from.scrollTop / maxFrom) * maxTo : from.scrollTop;
+    cancelAnimationFrame(scrollResetRaf);
+    scrollResetRaf = requestAnimationFrame(() => {
+      scrollResetRaf = requestAnimationFrame(() => {
+        scrollDriver = null;
+      });
+    });
+  }
+  for (const [from, to] of [[cmpAfaf, cmpPlain], [cmpPlain, cmpAfaf]]) {
+    from.addEventListener('wheel', () => { scrollDriver = from; }, { passive: true });
+    from.addEventListener('touchstart', () => { scrollDriver = from; }, { passive: true });
+    from.addEventListener('pointerdown', () => { scrollDriver = from; }, { passive: true });
+    from.addEventListener('scroll', () => syncCompareScroll(from, to), { passive: true });
+  }
+
   wireSegmentedGroup(document.querySelectorAll('[data-scene]'), 'aria-selected', (btn) => {
     Object.entries(scenes).forEach(([name, el]) => {
       el.classList.toggle('hidden', name !== btn.dataset.scene);

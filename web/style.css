@@ -83,7 +83,7 @@
   --dark-hairline: rgba(239, 233, 222, 0.12);
 
   --ui: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --mono: "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, Menlo, monospace;
 
   --r-sm: 6px;
   --r-md: 8px;
@@ -370,6 +370,9 @@ code {
 }
 .seg {
   display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
   background: rgba(31, 27, 22, 0.07);
   padding: 4px;
   border-radius: var(--r-md);
@@ -379,12 +382,13 @@ code {
   border: 0;
   background: transparent;
   color: var(--ink-2);
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--ui);
+  font-size: 13px;
   font-weight: 500;
-  height: 28px;
-  padding-inline: 12px;
+  min-height: 30px;
+  padding: 4px 11px;
   border-radius: var(--r-sm);
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
 }
@@ -394,6 +398,13 @@ code {
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-sm);
+}
+.ff-switch .seg { flex-wrap: nowrap; }
+.ff-switch .seg button {
+  font-family: var(--mono);
+  font-size: 12px;
+  min-height: 28px;
+  padding: 0 12px;
 }
 .pal-dots { display: inline-flex; align-items: center; gap: 8px; }
 .pal-dot {
@@ -698,8 +709,8 @@ tr:last-child td { border-bottom: 0; }
   border-radius: var(--r-md);
   background: var(--bg);
   color: var(--ink);
-  font-family: "Kitab Plain", serif;
-  font-size: 22px;
+  font-family: var(--ui);
+  font-size: 20px;
   line-height: 1.8;
 }
 
@@ -992,6 +1003,10 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
   .sec-head h2 { font-size: 22px; }
   .sec-desc { font-size: 14px; }
   .flip-card { padding: 16px; }
+  .pg-toolbar { padding: 12px; gap: 10px; }
+  .pg-group { width: 100%; justify-content: space-between; gap: 8px; }
+  .pg-toolbar .seg { width: 100%; }
+  .pg-toolbar .seg button { flex: 1 1 auto; text-align: center; font-size: 12.5px; padding: 4px 8px; }
   .proof-box { padding: 16px; }
   .code-card pre { padding: 14px; font-size: 12px; }
   footer { padding-block: 24px 36px; font-size: 12px; }
