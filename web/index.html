@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afaf Kitab (عَفَاف كِتَاب) — خط عربي يحجب الألفاظ المسيئة تلقائيًا دون JavaScript</title>
+  <meta name="description" content="خط OpenType عربي بحجم 130 كيلوبايت يحجب الألفاظ المسيئة بصريًا عبر آلة حالات مدمجة (1,389 حالة) دون JavaScript، مع محرّك WebAssembly لترقيع خطوط عربية في المتصفح (مُختبر 172/172 خطًا في HarfBuzz وChrome OTS).">
+  <link rel="canonical" href="https://afaf-kitab.ieasybooks.com/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" href="./AfafKitab.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/Kitab-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/IBMPlexSansArabic-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <nav class="topbar" aria-label="التنقل الرئيسي">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">ع</span>
+        <bdi dir="ltr">Afaf Kitab</bdi>
+      </a>
+      <div class="nav-links">
+        <a href="#demos">إثبات الذكاء</a>
+        <a href="#playground">ساحة التجربة</a>
+        <a href="#patcher">رقّع خطّك</a>
+        <a href="#copypaste">إثبات النسخ</a>
+        <a href="#benchmarks">الدقة والبنية</a>
+        <a href="#install">التضمين</a>
+      </div>
+      <a class="nav-cta" href="./AfafKitab.ttf" download="AfafKitab.ttf">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span>تحميل الخط</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="folio-meta">
+            <bdi dir="ltr">130 KB WOFF2</bdi>
+            <span class="sep">/</span>
+            <bdi dir="ltr">1,389 DFA states</bdi>
+            <span class="sep">/</span>
+            <bdi dir="ltr">97.31% post-precision</bdi>
+            <span class="sep">/</span>
+            <bdi dir="ltr">172/172 fonts OTS</bdi>
+            <span class="sep">/</span>
+            <bdi dir="ltr">0 JS</bdi>
+          </div>
+          <h1>حجب الألفاظ المسيئة بصريًا<br><span class="accent-word">داخل ملف الخط وحده</span></h1>
+          <p class="hero-sub">
+            اكتب أو اعرض أي نص عربي في متصفحك أو محررك؛ فيكتشف خط <strong>عَفَاف كِتَاب</strong> الألفاظ النابية والعبارات المسيئة — حتى مع التشكيل والتطويل وتكرار الحروف — ويحجبها بشريط أنيق أو نجوم عبر جداول <bdi dir="ltr">OpenType GSUB + COLR</bdi> دون سطر <bdi dir="ltr">JavaScript</bdi> واحد ودون تعديل النص الأصلي.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./AfafKitab.ttf" download="AfafKitab.ttf">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span>تحميل <bdi dir="ltr">TTF</bdi></span>
+            </a>
+            <a class="btn btn-secondary" href="./AfafKitab.woff2" download="AfafKitab.woff2">
+              <span>تحميل <bdi dir="ltr">WOFF2</bdi></span>
+            </a>
+            <a class="btn btn-secondary" href="#patcher">
+              <span>رقّع خطّك العربي</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="specimen">
+          <div class="specimen-head">
+            <span>جرّب الكتابة مباشرةً (جرّب التبديل بين الخطّين)</span>
+            <span class="specimen-meta-mono" id="hero-dom-badge" dir="ltr">plain text only</span>
+          </div>
+          <textarea id="hero-proof" class="af-font pal-ink" spellcheck="false" autocomplete="off" aria-label="معاينة حجب الألفاظ المسيئة الفوري">تعليق مسيء: يا كلب، يا حماااار، كل تبن، يلعن شكلك!
+جمل سليمة: شرم الشيخ، كلب أهل الكهف، حمار وحشي.
+آية كريمة: بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ — وَالْعَيْنَ بِالْعَيْنِ.</textarea>
+          <div class="specimen-foot">
+            <div class="ff-switch">
+              <span class="ff-label" dir="ltr">font-family:</span>
+              <div class="seg" role="radiogroup" aria-label="تبديل الخط">
+                <button type="button" role="radio" aria-checked="false" tabindex="-1" data-hero-font="plain">Kitab</button>
+                <button type="button" role="radio" aria-checked="true" tabindex="0" class="active" data-hero-font="afaf">Afaf Kitab</button>
+              </div>
+            </div>
+            <div class="pal-dots" role="group" aria-label="ألوان الحجب">
+              <button type="button" class="pal-dot sw-ink active" aria-pressed="true" data-hero-pal="pal-ink" title="حبر دافئ"></button>
+              <button type="button" class="pal-dot sw-dark" aria-pressed="false" data-hero-pal="pal-dark" title="ليلي داكن"></button>
+              <button type="button" class="pal-dot sw-mist" aria-pressed="false" data-hero-pal="pal-mist" title="رمادي هادئ"></button>
+              <button type="button" class="pal-dot sw-crimson" aria-pressed="false" data-hero-pal="pal-crimson" title="تحذير قرمزي"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Live Capability Proof Cards -->
+    <section class="block" id="demos">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">01</span>
+          <h2>أذكى من الاستبدال الحرفي الساذج</h2>
+          <p class="sec-desc">النصوص أدناه نصوص عربية عادية بخط <bdi dir="ltr">Afaf Kitab</bdi>. الأزرار تبدّل الجملة فقط، بينما يقرّر الخط وحده ما يُحجب وما يظل ظاهرًا.</p>
+        </div>
+      </div>
+
+      <div class="flip-grid">
+        <article class="flip-card">
+          <div class="flip-top">
+            <span class="flip-title">1. مقاومة التمويه والتطويل والمد</span>
+            <span class="flip-rule" dir="ltr">anti-obfuscation</span>
+          </div>
+          <div class="flip-stage af-font pal-ink" id="flip-1">توقف يا حــــمــــار عن هذا الكلام!</div>
+          <div class="flip-chips" data-flip-target="flip-1">
+            <button type="button" class="chip active" data-val="توقف يا حــــمــــار عن هذا الكلام!">تطويل (حــــمــــار)</button>
+            <button type="button" class="chip" data-val="توقف يا حمااااااار عن هذا الكلام!">تكرار حروف (حمااااااار)</button>
+            <button type="button" class="chip" data-val="توقف يَا كَلْبُ ويَلْعَنُ شَكْلَكَ!">تشكيل عشوائي (يَا كَلْبُ)</button>
+            <button type="button" class="chip" data-val="يا کلب ويا حمار كل تبن">حروف فارسية (ک / ی)</button>
+          </div>
+          <p class="flip-note">تجاهُل الحركات والتطويل عبر <bdi dir="ltr">MarkFilteringSet</bdi> مع حلقات التكرار الذاتية في الـ <bdi dir="ltr">DFA</bdi> يحبط محاولات الالتفاف الشائعة.</p>
+        </article>
+
+        <article class="flip-card">
+          <div class="flip-top">
+            <span class="flip-title">2. فهم السياق والعبارات المركّبة</span>
+            <span class="flip-rule" dir="ltr">cross-word pass</span>
+          </div>
+          <div class="flip-stage af-font pal-ink" id="flip-2">ابن الكلب يصرخ: يا كلب!</div>
+          <div class="flip-chips" data-flip-target="flip-2">
+            <button type="button" class="chip active" data-val="ابن الكلب يصرخ: يا كلب!">سياق مسيء (ابن الكلب / يا كلب)</button>
+            <button type="button" class="chip" data-val="كلب أهل الكهف وكلب الصيد المدرب">سياق سليم (كلب أهل الكهف)</button>
+            <button type="button" class="chip" data-val="رأيت حمار وحشي في المحمية">حمار وحشي (سليم)</button>
+            <button type="button" class="chip" data-val="سافرت إلى شرم الشيخ الجميلة">شرم الشيخ (سليم)</button>
+          </div>
+          <p class="flip-note">المرحلة الثانية تقرأ أزواج الكلمات عبر المسافات لتمييز الشتائم المركّبة عن الاستعمال الحقيقي البريء.</p>
+        </article>
+
+        <article class="flip-card">
+          <div class="flip-top">
+            <span class="flip-title">3. حصانة من مشكلة «سكونثورب» العربية</span>
+            <span class="flip-rule" dir="ltr">zero-FP grammar</span>
+          </div>
+          <div class="flip-stage af-font pal-ink mode-strict" id="flip-3">وَالْعَيْنَ بِالْعَيْنِ — قواد الجيش — فخرًا — واحات خضراء</div>
+          <div class="flip-chips" data-flip-target="flip-3">
+            <button type="button" class="chip active" data-val="وَالْعَيْنَ بِالْعَيْنِ — قواد الجيش — فخرًا — واحات خضراء">كلمات سليمة متشابهة</button>
+            <button type="button" class="chip" data-val="هذا الشخص اللللللعين غبي وتافه وحقير">الوضع الصارم (ss01) يحجب الإساءة</button>
+          </div>
+          <p class="flip-note">حساب <bdi dir="ltr">L_elong \ L_safe</bdi> بدقة رياضية يضمن أن <bdi>اللعين</bdi> لا يمس <bdi>العين</bdi>، و<bdi>خرا</bdi> لا يمس <bdi>فخرًا</bdi>.</p>
+        </article>
+
+        <article class="flip-card">
+          <div class="flip-top">
+            <span class="flip-title">4. كشف مؤقت بالتمرير (<bdi dir="ltr">CSS :hover</bdi>)</span>
+            <span class="flip-rule" dir="ltr">ss04 spoiler</span>
+          </div>
+          <div class="flip-stage af-font pal-ink spoiler-hover" tabindex="0">مرّر المؤشر هنا لكشف النص: يا حمار — كل تبن — يلعن شكلك!</div>
+          <p class="flip-note">بسطر <bdi dir="ltr">CSS</bdi> واحد فقط (<code dir="ltr">:hover { font-feature-settings: "ss04" 1; }</code>) يتحول الخط إلى قناع كشف تفاعلي دون <bdi dir="ltr">JavaScript</bdi> وباتصال عربي سليم 100%.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Full Interactive Playground -->
+    <section class="block" id="playground" data-sz="30">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">02</span>
+          <h2>ساحة التجربة والأوضاع</h2>
+          <p class="sec-desc">بدّل بين أنماط الحجب (شريط مصمت، نجوم، تلميح الحرف الأول، الوضع الصارم، أو الكشف الكامل) وجرّب أي نص عربي.</p>
+        </div>
+      </div>
+
+      <div class="pg-toolbar">
+        <div class="pg-group">
+          <div class="seg" role="tablist" aria-label="طريقة العرض">
+            <button type="button" id="tab-editor" role="tab" aria-selected="true" aria-controls="scene-editor" tabindex="0" class="active" data-scene="editor">محرّر حر</button>
+            <button type="button" id="tab-compare" role="tab" aria-selected="false" aria-controls="scene-compare" tabindex="-1" data-scene="compare">مقارنة جنباً إلى جنب</button>
+            <button type="button" id="tab-feed" role="tab" aria-selected="false" aria-controls="scene-feed" tabindex="-1" data-scene="feed">محاكاة تعليقات</button>
+          </div>
+
+          <div class="seg" role="radiogroup" aria-label="وضع الخط">
+            <button type="button" role="radio" aria-checked="true" tabindex="0" class="active" data-mode="mode-default">افتراضي</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="mode-strict">صارم ss01</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="mode-stars">نجوم ss02</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="mode-hint">تلميح ss03</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="mode-stars-hint">حرف + نجوم</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="mode-reveal">إظهار ss04</button>
+          </div>
+        </div>
+
+        <div class="pg-group">
+          <div class="pal-dots" role="group" aria-label="لوحة الألوان">
+            <button type="button" class="pal-dot sw-ink active" aria-pressed="true" data-pal="pal-ink" title="حبر دافئ"></button>
+            <button type="button" class="pal-dot sw-dark" aria-pressed="false" data-pal="pal-dark" title="ليلي داكن"></button>
+            <button type="button" class="pal-dot sw-mist" aria-pressed="false" data-pal="pal-mist" title="رمادي هادئ"></button>
+            <button type="button" class="pal-dot sw-crimson" aria-pressed="false" data-pal="pal-crimson" title="تحذير قرمزي"></button>
+          </div>
+          <label class="size-ctrl">
+            <span>الحجم</span>
+            <input type="range" id="pg-size" min="22" max="42" step="4" value="30">
+          </label>
+          <button type="button" class="btn-ghost" id="btn-reset-pg">إعادة النص</button>
+        </div>
+      </div>
+
+      <div class="scene-wrap" id="scene-wrap">
+        <div id="scene-editor" role="tabpanel" aria-labelledby="tab-editor">
+          <textarea id="pg-textarea" class="af-font pal-ink mode-default pg-target" spellcheck="false" autocomplete="off" aria-label="ساحة تجربة خط عفاف كتاب">١) سباب وتمويه (يُحجب افتراضيًا): يا كلب، ابن الكلب، يا حماااار، كل تبن، يَلْعَنُ شَكْلَكَ!
+٢) إساءات أخف (تُحجب في الوضع الصارم ss01): هذا كلام غبي وتافه وحقير وسخيف.
+٣) سياق سليم (لا يُمسّ أبدًا): شرم الشيخ، كلب أهل الكهف، حمار وحشي، العين بالعين، قواد الجيش.</textarea>
+        </div>
+
+        <div id="scene-compare" role="tabpanel" aria-labelledby="tab-compare" class="hidden">
+          <div class="cmp-grid">
+            <div class="cmp-col">
+              <div class="cmp-head" dir="ltr">Afaf Kitab (active)</div>
+              <textarea id="cmp-afaf" class="cmp-box af-font pal-ink mode-default pg-target" spellcheck="false" aria-label="النص بخط عفاف"></textarea>
+            </div>
+            <div class="cmp-col">
+              <div class="cmp-head" dir="ltr">Kitab Regular (raw)</div>
+              <textarea id="cmp-plain" class="cmp-box af-font plain" spellcheck="false" aria-label="النص بخط كتاب العادي"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div id="scene-feed" role="tabpanel" aria-labelledby="tab-feed" class="hidden">
+          <div class="feed-list">
+            <div class="comment-card">
+              <div class="comment-meta">
+                <span>معلّق غاضب · قبل دقيقتين</span>
+                <span class="hover-hint">مرّر للكشف (CSS :hover)</span>
+              </div>
+              <div class="comment-body af-font pal-ink mode-default pg-target spoiler-hover" tabindex="0">والله أنت يا حمار ما تفهم شي، كل تبن ويلعن شكلك يا حقير!</div>
+            </div>
+            <div class="comment-card">
+              <div class="comment-meta">
+                <span>قارئ هادئ · قبل دقيقة</span>
+                <span class="hover-hint">نص سليم 100%</span>
+              </div>
+              <div class="comment-body af-font pal-ink mode-default pg-target">كنا في رحلة إلى شرم الشيخ وشاهدنا كلب صيد جميل وحمار وحشي في المحمية الطبيعية.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Universal In-Browser Arabic Font Patcher (Rust -> WASM) -->
+    <section class="block" id="patcher">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">03</span>
+          <h2>رقّع خطّك العربي داخل المتصفح</h2>
+          <p class="sec-desc">اسحب أي ملف خط عربي (<bdi dir="ltr">.ttf</bdi> أو <bdi dir="ltr">.woff</bdi> أو <bdi dir="ltr">.woff2</bdi> — ثابتًا أو متغيّرًا <bdi dir="ltr">Variable Font</bdi>) ليحقن محرّك <bdi dir="ltr">Rust/WebAssembly</bdi> منظومة <strong>عفاف</strong> كاملةً داخل ملف خطّك خلال أجزاء من الثانية، محليًا على جهازك دون رفع أي ملف إلى أي خادم.</p>
+        </div>
+      </div>
+
+      <div class="patcher-shell">
+        <div class="dropzone" id="patcher-dropzone" role="button" tabindex="0" aria-label="اختر أو اسحب ملف خط عربي للترقيع">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </div>
+          <p class="dropzone-title">اسحب ملف الخط هنا أو انقر لاختيار ملف من جهازك</p>
+          <p class="dropzone-sub">يدعم <bdi dir="ltr">.ttf</bdi> · <bdi dir="ltr">.woff</bdi> · <bdi dir="ltr">.woff2</bdi> (حتى <bdi dir="ltr">32 MB</bdi> — الخطوط الثابتة والمتغيّرة، مُختبر بنجاح <bdi dir="ltr">172/172</bdi> خطًا في <bdi dir="ltr">HarfBuzz</bdi> و<bdi dir="ltr">Chrome OTS</bdi>)</p>
+          <input type="file" id="patcher-file" accept=".ttf,.woff,.woff2" class="hidden">
+        </div>
+
+        <div class="patcher-quick">
+          <button type="button" class="btn btn-secondary" id="btn-patch-plex">
+            <span>جرّب الآن بنقرة واحدة على خط <bdi dir="ltr">IBM Plex Sans Arabic</bdi></span>
+          </button>
+          <span class="patcher-privacy">يعمل 100% محليًا داخل <bdi dir="ltr">WebAssembly Worker</bdi> — ملفّك لا يغادر متصفحك أبدًا ولا يجمّد الواجهة.</span>
+        </div>
+
+        <div id="patcher-status" class="patcher-status hidden" role="status" aria-live="polite"></div>
+
+        <div id="patcher-result" class="patcher-result hidden">
+          <div id="patcher-stats" class="pstats-grid"></div>
+          <div id="patcher-compat-note" class="compat-note hidden" role="note"></div>
+
+          <div class="patcher-preview-card">
+            <div class="specimen-head">
+              <span>معاينة حيّة لخطّك بعد الترقيع (جرّب التعديل والأنماط)</span>
+              <div class="seg" role="radiogroup" aria-label="أوضاع الخط المرقع">
+                <button type="button" role="radio" aria-checked="true" tabindex="0" class="active" data-pmode="mode-default">افتراضي</button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pmode="mode-strict">صارم ss01</button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pmode="mode-stars">نجوم ss02</button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pmode="mode-hint">تلميح ss03</button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pmode="mode-reveal">إظهار ss04</button>
+              </div>
+            </div>
+            <textarea id="patcher-preview" class="af-user-font pal-ink mode-default" spellcheck="false" autocomplete="off" aria-label="معاينة الخط المرقع">تجربة حيّة لخطّك المرقع: يا كلب، يا حماااار، كل تبن، يلعن شكلك!
+جمل سليمة (تبقى كما هي): شرم الشيخ، كلب أهل الكهف، حمار وحشي، والعين بالعين.
+في الوضع الصارم ss01: هذا تعليق غبي وتافه وحقير.</textarea>
+            <div class="specimen-foot">
+              <div class="patcher-dl-row">
+                <button type="button" class="btn btn-primary" id="btn-dl-ttf">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                  <span>تحميل <bdi dir="ltr">TTF</bdi> المرقع</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="btn-dl-woff2">
+                  <span>ضغط وتحميل <bdi dir="ltr">WOFF2</bdi> للويب</span>
+                </button>
+              </div>
+              <div class="pal-dots" role="group" aria-label="ألوان الحجب للخط المرقع">
+                <button type="button" class="pal-dot sw-ink active" aria-pressed="true" data-ppal="pal-ink" title="حبر دافئ"></button>
+                <button type="button" class="pal-dot sw-dark" aria-pressed="false" data-ppal="pal-dark" title="ليلي داكن"></button>
+                <button type="button" class="pal-dot sw-mist" aria-pressed="false" data-ppal="pal-mist" title="رمادي هادئ"></button>
+                <button type="button" class="pal-dot sw-crimson" aria-pressed="false" data-ppal="pal-crimson" title="تحذير قرمزي"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span>CSS لخطّك المرقع</span>
+              <button type="button" class="copy-btn" id="copy-patcher-css">نسخ الكود</button>
+            </div>
+            <pre id="patcher-css"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Copy-Paste Proof -->
+    <section class="block" id="copypaste">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">04</span>
+          <h2>حجب بصري فقط — النص الأصلي لا يتغيّر</h2>
+          <p class="sec-desc">انسخ الجملة المحجوبة من اليمين وألصقها في الحقل المجاور (بخط عادي)؛ ستجد أن الحافظة تحتفظ بالنص العربي الأصلي كما هو — مثالي لقنوات القراءة، البثوث، ومفاتيح الكشف المؤقت (وليس بديلًا عن الفلترة الأمنية في الخادم).</p>
+        </div>
+      </div>
+
+      <div class="proof-grid">
+        <div class="proof-box">
+          <h3>ظلّل هذا السطر وانسخه (<bdi dir="ltr">Ctrl+C</bdi>)</h3>
+          <div class="proof-sample af-font pal-ink">يا حمار — ابن الكلب — كل تبن — وشرم الشيخ سليمة!</div>
+        </div>
+        <div class="proof-box">
+          <h3>ألصقه هنا لترى النص الخام (<bdi dir="ltr">Kitab Regular</bdi>)</h3>
+          <textarea id="paste-target" placeholder="ألصق النص هنا (Ctrl+V)..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Verified HarfBuzz & 172-Font Chrome OTS Benchmarks -->
+    <section class="block" id="benchmarks">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">05</span>
+          <h2>نتائج التحقّق الفعلي عبر <bdi dir="ltr">HarfBuzz</bdi> و<bdi dir="ltr">Chrome OTS</bdi></h2>
+          <p class="sec-desc">اختُبر ملف <code>AfafKitab.ttf</code> (يغطي <strong>8,640 صيغة مسيئة</strong>: 6,500 من المستوى الأول و2,140 من المستوى الثاني، مع 227 كلمة سياق محايدة) مباشرةً عبر <code>uharfbuzz</code> على <strong>10,938 منشور اختبار منفصل وفريد</strong> (صفر تداخل تاريخي مع التدريب) مع بوابة مطابقة تامّة لـ <bdi dir="ltr">GPOS</bdi> ومصفوفة توافق <strong>172/172 خطًا عربيًا</strong> في <bdi dir="ltr">HarfBuzz</bdi> و<bdi dir="ltr">Chrome OTS</bdi>.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val good" dir="ltr">97.31%</div>
+          <div class="stat-lbl">دقّة على مستوى المنشور (<bdi dir="ltr">Post Precision</bdi>)</div>
+          <div class="stat-sub">وسلامة 99.69% على 4,203 منشورًا سليمًا</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val good" dir="ltr">172/172</div>
+          <div class="stat-lbl">توافق الخطوط (<bdi dir="ltr">HarfBuzz + OTS</bdi>)</div>
+          <div class="stat-sub">64 خطًا متغيّرًا (VF) + 108 خطوط ثابتة (100%)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val good" dir="ltr">0 / 6,236</div>
+          <div class="stat-lbl">بوابة القرآن + مطابقة <bdi dir="ltr">GPOS</bdi></div>
+          <div class="stat-sub">0 حجب و0 فرق تموضع في الافتراضي وss01</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" dir="ltr">130 KB</div>
+          <div class="stat-lbl">حجم <bdi dir="ltr">AfafKitab.woff2</bdi></div>
+          <div class="stat-sub">1,389 حالة DFA · 22,834 كلمة/ث</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>مجموعة الاختبار (منقّاة من التكرار)</th>
+              <th>الحجم</th>
+              <th>استرجاع البذاءة / الأداء</th>
+              <th>دقّة المنشور</th>
+              <th>سلامة النصوص السليمة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><bdi dir="ltr">OSACT5 Dev</bdi> الرسمي (تغريدات عربية)</td>
+              <td class="num-cell" dir="ltr">1,270</td>
+              <td class="num-cell" dir="ltr">81.25% VLG</td>
+              <td class="num-cell" dir="ltr">97.37%</td>
+              <td class="num-cell" dir="ltr">99.88% (1/866 FP)</td>
+            </tr>
+            <tr>
+              <td><bdi dir="ltr">Mubarak Tweets</bdi> (اختبار 20%)</td>
+              <td class="num-cell" dir="ltr">219</td>
+              <td class="num-cell" dir="ltr">73.17% / 80.49% ss01</td>
+              <td class="num-cell" dir="ltr">100.0%</td>
+              <td class="num-cell" dir="ltr">100.00% (0/90 FP)</td>
+            </tr>
+            <tr>
+              <td><bdi dir="ltr">MPOLD</bdi> (فيسبوك، تويتر، يوتيوب)</td>
+              <td class="num-cell" dir="ltr">799</td>
+              <td class="num-cell" dir="ltr">71.43% Vulgar</td>
+              <td class="num-cell" dir="ltr">94.12%</td>
+              <td class="num-cell" dir="ltr">99.85% (1/664 FP)</td>
+            </tr>
+            <tr>
+              <td><bdi dir="ltr">L-HSAB</bdi> الشامية (اختبار 20%)</td>
+              <td class="num-cell" dir="ltr">1,137</td>
+              <td class="num-cell" dir="ltr">24.42% / 45.58% ss01</td>
+              <td class="num-cell" dir="ltr">99.06%</td>
+              <td class="num-cell" dir="ltr">99.86% (1/707 FP)</td>
+            </tr>
+            <tr>
+              <td><bdi dir="ltr">T-HSAB</bdi> التونسية (اختبار 20%)</td>
+              <td class="num-cell" dir="ltr">1,181</td>
+              <td class="num-cell" dir="ltr">30.34% / 38.16% ss01</td>
+              <td class="num-cell" dir="ltr">94.29%</td>
+              <td class="num-cell" dir="ltr">98.93% (8/746 FP)</td>
+            </tr>
+            <tr>
+              <td>إجمالي التواصل الاجتماعي (6 مدوّنات)</td>
+              <td class="num-cell" dir="ltr">10,938</td>
+              <td class="num-cell" dir="ltr">62.35% VLG · 6.98%/14.28% OFF+VLG</td>
+              <td class="num-cell" dir="ltr">97.31%</td>
+              <td class="num-cell" dir="ltr">99.69% (13/4,203 FP)</td>
+            </tr>
+            <tr>
+              <td>القرآن الكريم كاملًا (بوابة تراجع + <bdi dir="ltr">GPOS</bdi>)</td>
+              <td class="num-cell" dir="ltr">6,236 آية</td>
+              <td class="num-cell" dir="ltr">0 حجب · 0 فرق GPOS</td>
+              <td class="num-cell" dir="ltr">—</td>
+              <td class="num-cell" dir="ltr">100.00% (الافتراضي وss01)</td>
+            </tr>
+            <tr>
+              <td>الفصحى المعاصرة (7,890) + الشعر (6,659)</td>
+              <td class="num-cell" dir="ltr">322,300 w</td>
+              <td class="num-cell" dir="ltr">0 فرق ss04 · 0 تسرّب</td>
+              <td class="num-cell" dir="ltr">—</td>
+              <td class="num-cell" dir="ltr">99.99% مطابقة كاملة</td>
+            </tr>
+            <tr>
+              <td>مصفوفة محرّك الترقيع (<bdi dir="ltr">60+</bdi> عائلة + <bdi dir="ltr">FreeSerif</bdi>)</td>
+              <td class="num-cell" dir="ltr">172 fonts</td>
+              <td class="num-cell" dir="ltr">172/172 حجب كامل + VF</td>
+              <td class="num-cell" dir="ltr">100.0%</td>
+              <td class="num-cell" dir="ltr">172/172 Chrome OTS + WASM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 06. CSS Usage -->
+    <section class="block" id="install">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">06</span>
+          <h2>التضمين في <bdi dir="ltr">CSS</bdi></h2>
+          <p class="sec-desc">أضف الخط في صفحتك وتحكّم بدرجة الصرامة وشكل الحجب ولوحة الألوان عبر خصائص <bdi dir="ltr">OpenType</bdi> القياسية (يُفضّل <code dir="ltr">font-display: block</code> وإبقاء ميزة <code dir="ltr">clig</code> مفعّلة).</p>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head">
+          <span>CSS</span>
+          <button type="button" class="copy-btn" id="copy-css">نسخ الكود</button>
+        </div>
+        <pre id="css-snippet">@font-face {
+  font-family: "Afaf Kitab";
+  src: url("https://afaf-kitab.ieasybooks.com/AfafKitab.woff2") format("woff2");
+  font-display: block; /* avoids briefly flashing unmasked fallback text */
+}
+
+@font-palette-values --afaf-ink {
+  font-family: "Afaf Kitab";
+  base-palette: 0; /* 0: Warm Ink, 1: Dark Slate, 2: Soft Mist, 3: Crimson Alert */
+}
+
+.arabic-comments {
+  font-family: "Afaf Kitab", serif;
+  font-palette: --afaf-ink;
+  /* Optional OpenType toggles: */
+  /* font-feature-settings: "ss01" 1;           Strict / family mode (adds mild insults) */
+  /* font-feature-settings: "ss02" 1;           6-point stars instead of solid bars */
+  /* font-feature-settings: "ss03" 1;           First-letter hint (e.g. ك ███) */
+  /* font-feature-settings: "ss02" 1, "ss03" 1; First-letter hint + stars */
+}
+
+/* Pure-CSS hover-to-reveal spoiler (zero JS!) */
+.arabic-comments:hover {
+  font-feature-settings: "ss04" 1;
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>مشروع من <a href="https://ieasybooks.com">iEasyBooks</a> — شقيق خطّي <a href="https://tashkeel-kitab.ieasybooks.com/">Tashkeel Kitab</a> و<a href="https://poetry-kitab.ieasybooks.com/">Poetry Kitab</a>.</div>
+      <div class="footer-links">
+        <a href="./AfafKitab.ttf" download="AfafKitab.ttf">AfafKitab.ttf</a>
+        <a href="./AfafKitab.woff2" download="AfafKitab.woff2">AfafKitab.woff2</a>
+        <a href="./benchmark.json">benchmark.json</a>
+        <a href="./font_matrix_report.json">font_matrix_report.json</a>
+        <a href="./OFL-1.1.txt">OFL-1.1.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./patcher.js" defer></script>
+</body>
+</html>

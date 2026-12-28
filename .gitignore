@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+data/
+engine/target/
+node_modules/
+.wrangler/
+.DS_Store

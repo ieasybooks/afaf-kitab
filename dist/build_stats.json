@@ -1,0 +1,14 @@
+{
+  "version": "2.200",
+  "ttf_bytes": 381800,
+  "woff2_bytes": 133348,
+  "bundle_bytes": 63962,
+  "total_glyphs": 2996,
+  "raw_words": 8867,
+  "dfa_states": 1389,
+  "dfa_transitions": 4493,
+  "packed_dfa_bins": 139,
+  "multi_word_rules": 404,
+  "total_gsub_lookups": 346,
+  "build_seconds": 2.34
+}
