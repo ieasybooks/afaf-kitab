@@ -58,7 +58,7 @@ Tested end-to-end across **172 real Arabic fonts** (`64` Variable Fonts + `108` 
 > [!IMPORTANT]
 > **Known OpenType & Renderer Limitations**
 > - **Approximated bar widths:** Bars snap to 9 width buckets per font, so toggling `:hover` (`ss04`) can cause minor horizontal reflow (up to ~17% width delta on some words).
-> - **Required features (`liga` / `clig`):** Redaction and final mark cleanup live in `liga` + `clig` (enabled by default in browsers, HarfBuzz, and CoreText); explicitly disabling both (`font-variant-ligatures: none`) disables masking.
+> - **Required features (`liga` / `clig`) & iOS Safari `<textarea>`:** Redaction and final mark cleanup live in `liga` + `clig` (enabled by default in browsers, HarfBuzz, and CoreText DOM text); explicitly disabling both (`font-variant-ligatures: none`) disables masking. On iOS Safari, native `<textarea>` disables ligatures and `font-palette` — use `<div contenteditable="plaintext-only">` for live editable fields on iOS.
 > - **Font loading (`font-display: block`):** Prefer `font-display: block` over `swap` to avoid briefly flashing unmasked fallback text before the webfont loads.
 > - **Existing color fonts & stylistic sets:** Fonts with pre-existing `COLR`/`CPAL` tables retain their original color tables (Afaf bars render monochrome in text color), and fonts that already define `ss01`–`ss04` (e.g. IBM Plex alternate zero) activate both their host alternates and Afaf's toggles when enabled.
 > - **Tested renderers:** Verified programmatically in HarfBuzz (`uharfbuzz`) and Chromium/Chrome OTS; CoreText (Safari), DirectWrite (Edge/Windows), and Firefox have not yet been exhaustively matrix-tested.

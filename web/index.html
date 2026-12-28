@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Afaf Kitab (عَفَاف كِتَاب) — خط عربي يحجب الألفاظ المسيئة تلقائيًا دون JavaScript</title>
-  <meta name="description" content="خط OpenType عربي بحجم 130 كيلوبايت يحجب الألفاظ المسيئة بصريًا عبر آلة حالات مدمجة (1,389 حالة) دون JavaScript، مع محرّك WebAssembly لترقيع خطوط عربية في المتصفح (مُختبر 172/172 خطًا في HarfBuzz وChrome OTS).">
+  <meta name="description" content="خط OpenType عربي بحجم 139 كيلوبايت يحجب الألفاظ المسيئة بصريًا عبر آلة حالات مدمجة (1,389 حالة) دون JavaScript، مع محرّك WebAssembly لترقيع خطوط عربية في المتصفح (مُختبر 172/172 خطًا في HarfBuzz وChrome OTS).">
   <link rel="canonical" href="https://afaf-kitab.ieasybooks.com/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="preload" href="./AfafKitab.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./AfafKitab.woff2?v=2.4" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/Kitab-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/IBMPlexSansArabic-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2.4">
 </head>
 <body>
 
@@ -75,9 +75,9 @@
             <span>جرّب الكتابة مباشرةً (جرّب التبديل بين الخطّين)</span>
             <span class="specimen-meta-mono" id="hero-dom-badge" dir="ltr">plain text only</span>
           </div>
-          <textarea id="hero-proof" class="af-font pal-ink" spellcheck="false" autocomplete="off" aria-label="معاينة حجب الألفاظ المسيئة الفوري">تعليق مسيء: يا كلب، يا حماااار، كل تبن، يلعن شكلك!
+          <div id="hero-proof" class="af-font pal-ink" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" lang="ar" dir="rtl" aria-label="معاينة حجب الألفاظ المسيئة الفوري">تعليق مسيء: يا كلب، يا حماااار، كل تبن، يلعن شكلك!
 جمل سليمة: شرم الشيخ، كلب أهل الكهف، حمار وحشي.
-آية كريمة: بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ — وَالْعَيْنَ بِالْعَيْنِ.</textarea>
+آية كريمة: بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ — وَالْعَيْنَ بِالْعَيْنِ.</div>
           <div class="specimen-foot">
             <div class="ff-switch">
               <span class="ff-label" dir="ltr">font-family:</span>
@@ -207,20 +207,20 @@
 
       <div class="scene-wrap" id="scene-wrap">
         <div id="scene-editor" role="tabpanel" aria-labelledby="tab-editor">
-          <textarea id="pg-textarea" class="af-font pal-ink mode-default pg-target" spellcheck="false" autocomplete="off" aria-label="ساحة تجربة خط عفاف كتاب">١) سباب وتمويه (يُحجب افتراضيًا): يا كلب، ابن الكلب، يا حماااار، كل تبن، يَلْعَنُ شَكْلَكَ!
+          <div id="pg-textarea" class="af-font pal-ink mode-default pg-target" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" lang="ar" dir="rtl" aria-label="ساحة تجربة خط عفاف كتاب">١) سباب وتمويه (يُحجب افتراضيًا): يا كلب، ابن الكلب، يا حماااار، كل تبن، يَلْعَنُ شَكْلَكَ!
 ٢) إساءات أخف (تُحجب في الوضع الصارم ss01): هذا كلام غبي وتافه وحقير وسخيف.
-٣) سياق سليم (لا يُمسّ أبدًا): شرم الشيخ، كلب أهل الكهف، حمار وحشي، العين بالعين، قواد الجيش.</textarea>
+٣) سياق سليم (لا يُمسّ أبدًا): شرم الشيخ، كلب أهل الكهف، حمار وحشي، العين بالعين، قواد الجيش.</div>
         </div>
 
         <div id="scene-compare" role="tabpanel" aria-labelledby="tab-compare" class="hidden">
           <div class="cmp-grid">
             <div class="cmp-col">
               <div class="cmp-head" dir="ltr">Afaf Kitab (active)</div>
-              <textarea id="cmp-afaf" class="cmp-box af-font pal-ink mode-default pg-target" spellcheck="false" aria-label="النص بخط عفاف"></textarea>
+              <div id="cmp-afaf" class="cmp-box af-font pal-ink mode-default pg-target" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" lang="ar" dir="rtl" aria-label="النص بخط عفاف"></div>
             </div>
             <div class="cmp-col">
               <div class="cmp-head" dir="ltr">Kitab Regular (raw)</div>
-              <textarea id="cmp-plain" class="cmp-box af-font plain" spellcheck="false" aria-label="النص بخط كتاب العادي"></textarea>
+              <div id="cmp-plain" class="cmp-box af-font plain" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" lang="ar" dir="rtl" aria-label="النص بخط كتاب العادي"></div>
             </div>
           </div>
         </div>
@@ -290,9 +290,9 @@
                 <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pmode="mode-reveal">إظهار ss04</button>
               </div>
             </div>
-            <textarea id="patcher-preview" class="af-user-font pal-ink mode-default" spellcheck="false" autocomplete="off" aria-label="معاينة الخط المرقع">تجربة حيّة لخطّك المرقع: يا كلب، يا حماااار، كل تبن، يلعن شكلك!
+            <div id="patcher-preview" class="af-user-font pal-ink mode-default" contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" lang="ar" dir="rtl" aria-label="معاينة الخط المرقع">تجربة حيّة لخطّك المرقع: يا كلب، يا حماااار، كل تبن، يلعن شكلك!
 جمل سليمة (تبقى كما هي): شرم الشيخ، كلب أهل الكهف، حمار وحشي، والعين بالعين.
-في الوضع الصارم ss01: هذا تعليق غبي وتافه وحقير.</textarea>
+في الوضع الصارم ss01: هذا تعليق غبي وتافه وحقير.</div>
             <div class="specimen-foot">
               <div class="patcher-dl-row">
                 <button type="button" class="btn btn-primary" id="btn-dl-ttf">
@@ -515,7 +515,7 @@
     </div>
   </footer>
 
-  <script src="./app.js" defer></script>
-  <script src="./patcher.js" defer></script>
+  <script src="./app.js?v=2.4" defer></script>
+  <script src="./patcher.js?v=2.4" defer></script>
 </body>
 </html>
